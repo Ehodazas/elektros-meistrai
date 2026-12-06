@@ -13,13 +13,17 @@ import { useImageWarmup } from "../lib/useImageWarmup.ts";
 
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation();
+  const first = useRef(true);
   useEffect(() => {
+    const firstLoad = first.current;
+    first.current = false;
     if (hash) {
       // Wait a tick so the target exists after route render.
       setTimeout(() => {
         document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
       }, 0);
-    } else {
+    } else if (!firstLoad) {
+      // Not on the first load: the visitor may already be scrolling while the app starts.
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
