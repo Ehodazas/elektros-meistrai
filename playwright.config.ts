@@ -17,7 +17,7 @@ export default defineConfig({
   reporter: [["list"]],
   timeout: 45_000,
   use: {
-    baseURL: "http://localhost:4173",
+    baseURL: "http://localhost:4319",
     channel: "chrome",
     locale: "lt-LT",
   },
@@ -26,9 +26,9 @@ export default defineConfig({
     use: { viewport: { width: v.width, height: v.height }, isMobile: v.mobile, hasTouch: v.mobile },
   })),
   webServer: {
-    command: "npx vite preview --port 4173 --strictPort",
-    url: "http://localhost:4173",
-    reuseExistingServer: true,
+    command: "npx vite preview --port 4319 --strictPort",
+    url: "http://localhost:4319",
+    reuseExistingServer: false, // never test another project that happens to use the port
     timeout: 180_000,
   },
 });
