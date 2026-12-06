@@ -72,7 +72,7 @@
   .breaker[aria-selected="true"] .breaker-label { @apply border-amber; }
 
   /* Information strip of the switched-on service */
-  .circuit { @apply invisible col-start-1 row-start-1 flex flex-col gap-2 p-4 opacity-0 sm:p-6 lg:grid lg:grid-cols-[14rem_1fr_15rem_auto] lg:items-center lg:gap-8 lg:px-8 lg:py-5; }
+  .circuit { @apply invisible col-start-1 row-start-1 flex flex-col gap-2 p-4 opacity-0 sm:p-6 lg:grid lg:grid-cols-[11rem_1fr_13rem_auto] lg:items-center lg:gap-6 xl:grid-cols-[14rem_1fr_15rem_auto] xl:gap-8 lg:px-8 lg:py-5; }
   .circuit[data-on="true"] { @apply visible opacity-100; transition: opacity 0.2s ease-out; }
 
   /* The same lever lying on its side: marks the chosen problem in the assistant. */
