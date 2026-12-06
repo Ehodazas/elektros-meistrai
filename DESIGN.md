@@ -44,3 +44,4 @@ Neišgalvoti sertifikatų, garantijų, atsiliepimų, 24/7, atvykimo terminų. [D
 ## Decisions log
 - 2026-12: konkurentai (pelnoruna, mindeselektra, elektrikaskaunas, elektrik.lt, urbanfix) – trūko kainų ir teritorijos; pridėta.
 - 2026-12: V2 atrodė panaši į kitus projektus → hero ir pagrindinio puslapio struktūra perkurti aplink skydelį.
+- 2026-12: asistentas perdarytas kaip skydo grandinių sąrašas (gulsčia svirtelė, be P-01 kodų); virtuvės nuotrauka – vakaras bute; telefone nuotraukos pavadinimas po ja, kontaktų bloke du mygtukai.

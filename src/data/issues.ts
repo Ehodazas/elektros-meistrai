@@ -10,7 +10,6 @@ export type IssueLevel = "danger" | "caution" | "routine";
 
 export type Issue = {
   id: string;
-  code: string;
   label: string;
   level: IssueLevel;
   /** Užklausos formos „Paslaugos tipas“ reikšmė. */
@@ -24,7 +23,6 @@ export type Issue = {
 export const issues: Issue[] = [
   {
     id: "automatas",
-    code: "P-01",
     label: "Nuolat išmuša automatinį jungiklį",
     level: "caution",
     service: "Gedimų šalinimas",
@@ -37,7 +35,6 @@ export const issues: Issue[] = [
   },
   {
     id: "dingo",
-    code: "P-02",
     label: "Dingo elektra dalyje patalpų",
     level: "caution",
     service: "Gedimų šalinimas",
@@ -49,7 +46,6 @@ export const issues: Issue[] = [
   },
   {
     id: "lizdas",
-    code: "P-03",
     label: "Kaista arba kibirkščiuoja elektros lizdas",
     level: "danger",
     service: "Gedimų šalinimas",
@@ -62,7 +58,6 @@ export const issues: Issue[] = [
   },
   {
     id: "kvapas",
-    code: "P-04",
     label: "Jaučiamas degėsių kvapas",
     level: "danger",
     service: "Gedimų šalinimas",
@@ -75,7 +70,6 @@ export const issues: Issue[] = [
   },
   {
     id: "apsvietimas",
-    code: "P-05",
     label: "Neveikia apšvietimas",
     level: "routine",
     service: "Apšvietimo montavimas",
@@ -84,7 +78,6 @@ export const issues: Issue[] = [
   },
   {
     id: "instaliacija",
-    code: "P-06",
     label: "Reikia naujos elektros instaliacijos",
     level: "routine",
     service: "Elektros instaliacija",
@@ -93,7 +86,6 @@ export const issues: Issue[] = [
   },
   {
     id: "kita",
-    code: "P-07",
     label: "Kita problema",
     level: "routine",
     service: "Kita",

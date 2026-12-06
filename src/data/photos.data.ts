@@ -40,7 +40,7 @@ export const photoSources = {
   openSocket: { pexels: 5691642, author: "Ksenia Chernaya" },
   modernPanel: { pexels: 35573433, author: "smart-me AG" },
   switchbox: { pexels: 5767595, author: "Ksenia Chernaya" },
-  kitchenIsland: { pexels: 4800175, author: "Curtis Adams" },
+  kitchenEvening: { pexels: 7587298, author: "Max Vakhtbovych" },
   kitchenPendant: { pexels: 10486268, author: "Curtis Adams" },
   officeLamps: { pexels: 7534173, author: "Max Vakhtbovych" },
   officeCeiling: { pexels: 12234617, author: "Dylan Spangler" },

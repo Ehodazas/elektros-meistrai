@@ -113,9 +113,12 @@ export default function Home() {
       {/* PROJECTS – one large example, the rest as an index */}
       <section className="bg-navy text-white">
         <div className="grid lg:grid-cols-[1.2fr_1fr]">
-          <Link to={`/atlikti-darbai?projektas=${main.id}`} className="img-zoom relative block aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[42rem]">
-            <Photo name={main.images[0].key} alt={main.images[0].alt} sizes="(min-width: 1024px) 55vw, 100vw" className="absolute inset-0" />
-            <span className="absolute bottom-0 left-0 bg-navy px-4 py-3 font-display text-2xl font-bold text-white sm:px-6 lg:text-3xl">{main.title}</span>
+          <Link to={`/atlikti-darbai?projektas=${main.id}`} className="img-zoom relative block lg:min-h-[42rem]">
+            <div className="relative aspect-[4/3] overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+              <Photo name={main.images[0].key} alt={main.images[0].alt} sizes="(min-width: 1024px) 55vw, 100vw" className="absolute inset-0" />
+            </div>
+            {/* Under the photo on phones, so it never covers the lit entrance */}
+            <span className="block bg-navy px-4 pt-4 font-display text-2xl font-bold text-white sm:px-6 lg:absolute lg:bottom-0 lg:left-0 lg:py-3 lg:text-3xl">{main.title}</span>
           </Link>
           <div className="px-4 py-12 sm:px-6 lg:max-w-[38rem] lg:py-20 lg:pr-8 lg:pl-16">
             <h2 className="text-5xl font-extrabold text-white sm:text-6xl">Darbų pavyzdžiai</h2>
@@ -147,8 +150,9 @@ export default function Home() {
             <h2 className="text-5xl font-extrabold sm:text-7xl">Reikia elektriko?</h2>
             <p className="mt-4 max-w-lg text-lg text-navy">Palikite numerį ir perskambinsime, arba iš karto aprašykite darbus užklausoje.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link to="/kontaktai#uzklausa" className="btn btn-navy">Rašyti užklausą</Link>
-              <PhoneLink className="btn btn-outline text-navy" />
+              <Link to="/kontaktai#uzklausa" className="btn btn-outline text-navy">Rašyti užklausą</Link>
+              {/* Phones already have the number in the sticky bar */}
+              <PhoneLink className="btn btn-outline text-navy max-lg:hidden" />
             </div>
           </div>
           <QuickCallback />

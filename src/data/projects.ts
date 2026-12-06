@@ -81,13 +81,13 @@ export const projects: Project[] = [
     title: "Virtuvės elektros instaliacija",
     category: "instaliacija",
     objectType: "Butas",
-    summary: "Atskiros linijos buitinei technikai ir apšvietimas virš salos.",
+    summary: "Atskiros linijos buitinei technikai ir darbastalio apšvietimas.",
     objective: "Užtikrinti atskiras linijas galingai buitinei technikai ir funkcionalų apšvietimą.",
     details:
-      "Pavyzdyje parodoma, kaip virtuvėje suplanuojamos atskiros linijos kaitlentei, orkaitei ir indaplovei, lizdai darbastalio zonoje bei pakabinamų šviestuvų pajungimas virš virtuvės salos.",
-    scope: ["Atskiros linijos buitinei technikai", "Lizdai darbastalio zonoje", "Pakabinami šviestuvai virš salos", "Apšvietimas po spintelėmis"],
+      "Pavyzdyje parodoma, kaip virtuvėje suplanuojamos atskiros linijos kaitlentei, orkaitei ir indaplovei, lizdai darbastalio zonoje bei pakabinamų šviestuvų prijungimas.",
+    scope: ["Atskiros linijos buitinei technikai", "Lizdai darbastalio zonoje", "Pakabinami šviestuvai", "Apšvietimas po spintelėmis"],
     images: [
-      { key: "kitchenIsland", alt: "Virtuvė su sala ir pakabinamais šviestuvais" },
+      { key: "kitchenEvening", alt: "Virtuvė su apšviestu darbastaliu ir šviestuvais virš jo" },
       { key: "kitchenPendant", alt: "Stiklinis pakabinamas šviestuvas virtuvėje" },
     ],
   },

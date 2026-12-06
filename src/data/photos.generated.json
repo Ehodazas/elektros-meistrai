@@ -200,15 +200,15 @@
     ],
     "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBQCdASoYACQAPt1ao02opSMiNUgBEBuJZwDM0Cza8Fvm09fjVrYNFWAFgbC0o2xttvBIAP7eWncPe+Rzt+4X/zkyGdbNiMfzZXGtkbOOuvI2+S/JwJHizOwM4CJIB9UZxhS6Yp5C+wAA"
   },
-  "kitchenIsland": {
+  "kitchenEvening": {
     "width": 2400,
-    "height": 1624,
+    "height": 1600,
     "widths": [
       480,
       960,
       1600
     ],
-    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoYABAAPu1kqU2ppaQiMAgBMB2JYgCdMoADASyIVmmiO1aEAAD40jKS1xWcKePYYCnNjKOocV8FpefPMvfFfe1s5SZBFi7RNCqAydNXkIDxH91RgFVP20wzXxVeDpJ/VuitVAgvDWAAAA=="
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JZQC06BAcX4cR/VKQHYHSQcAA/qntBNZl8aWDHEHLBKkgH4f+hkr/OsjP5MBoGcaqdXXPRu5yGiqGXhIisu+et7hJ6xL22kcmXR5g4qmgAA=="
   },
   "kitchenPendant": {
     "width": 2400,

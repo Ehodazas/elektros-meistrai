@@ -73,6 +73,11 @@
   .breaker-label { @apply block rounded-b-sm bg-white px-0.5 py-2 font-display leading-none font-bold text-navy shadow-[inset_0_0_0_1px_#aab5c1]; font-size: clamp(1.05rem, 2vw, 1.45rem); }
   .breaker[aria-selected="true"] .breaker-label { @apply bg-navy text-white shadow-none; }
 
+  /* The same lever lying on its side: marks the chosen problem in the assistant. */
+  .lever-slot-x { @apply relative block h-6 w-11 shrink-0 rounded-sm bg-[#3a4757]; }
+  .lever-x { @apply absolute inset-y-1 left-1 w-4 rounded-[3px] bg-[#8996a5] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)]; box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.18); }
+  :checked + .lever-slot-x .lever-x { @apply bg-amber; transform: translateX(1.25rem); }
+
   /* Protective earth conductor: green/yellow marks the safety section, nothing else. */
   .earth-stripe { height: 0.9rem; background: repeating-linear-gradient(115deg, var(--color-earth-green) 0 34px, var(--color-earth-yellow) 34px 58px); }
 

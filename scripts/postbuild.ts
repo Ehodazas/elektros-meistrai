@@ -56,7 +56,7 @@ function headFor(p: PageSeo, opts: { noindex?: boolean } = {}): string {
 function heroPreload(): string {
   const gen = JSON.parse(readFileSync("src/data/photos.generated.json", "utf8")) as Record<string, { widths: number[] }>;
   const base = env.BASE_PATH || "/";
-  const srcset = gen.kitchenIsland.widths.map((w) => `${base}images/kitchenIsland-${w}.webp ${w}w`).join(", ");
+  const srcset = gen.kitchenEvening.widths.map((w) => `${base}images/kitchenEvening-${w}.webp ${w}w`).join(", ");
   return `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset}" imagesizes="660px" media="(min-width: 1024px)" fetchpriority="high" />`;
 }
 

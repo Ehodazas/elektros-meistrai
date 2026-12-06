@@ -45,7 +45,7 @@ const circuits: Circuit[] = [
   fromService("elektros-instaliacija", "Instaliacija", "B16", "instaliacija"),
   fromService("gedimu-diagnostika", "Gedimai", "30 mA", "gedimai"),
   fromService("elektros-skydai", "Skydai", "C40", "skydai"),
-  fromService("apsvietimo-montavimas", "Apšvietimas", "B10", "apsvietimas", ["kitchenIsland", "Virtuvė su šviečiančiais pakabinamais šviestuvais virš salos"]),
+  fromService("apsvietimo-montavimas", "Apšvietimas", "B10", "apsvietimas", ["kitchenEvening", "Vakaro virtuvė: šviečia lubų šviestuvai ir juosta po spintelėmis"]),
   fromService("instaliacijos-renovacija", "Renovacija", "B16", "instaliacija"),
   {
     id: "kiti-darbai",
