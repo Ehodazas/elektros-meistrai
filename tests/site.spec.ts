@@ -103,6 +103,11 @@ test("@cta first screen: one call button, area, hours, breakers and the price of
       expect(box.y + box.height, await tab.innerText()).toBeLessThanOrEqual(vh);
     }
   }
+  // The whole hero, down to its last link, fits a phone screen with the browser bars showing.
+  if (isPhone(page)) {
+    const last = (await hero.getByRole("link", { name: "Apšvietimas, renovacija" }).boundingBox())!;
+    expect(last.y + last.height, "hero bottom").toBeLessThanOrEqual(640);
+  }
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 

@@ -86,7 +86,7 @@ export default function Header() {
         scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(16,29,48,0.25)]" : "border-transparent"
       }`}
     >
-      <div className="wrap flex h-[4.5rem] items-center gap-6">
+      <div className="wrap flex h-15 sm:h-[4.5rem] items-center gap-6">
         <Logo />
 
         <nav aria-label="Pagrindinis meniu" className="ml-auto hidden lg:block">

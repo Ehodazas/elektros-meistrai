@@ -65,7 +65,7 @@ export default function Layout() {
 
       {/* Top info bar */}
       <div className="bg-ink text-[0.8rem] text-white/80">
-        <div className="wrap flex items-center justify-between gap-4 py-2">
+        <div className="wrap flex items-center justify-between gap-4 py-1.5 sm:py-2">
           {company.demoMode ? (
             <p className="flex items-center gap-2">
               <Info className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />

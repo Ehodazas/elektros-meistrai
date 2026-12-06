@@ -89,18 +89,18 @@ export default function BreakerBoard() {
               data-on={i === active}
               className="circuit"
             >
-              <div>
+              <div className="max-sm:col-span-2">
                 <h2 className="text-2xl leading-none font-bold lg:text-[1.75rem] lg:leading-none">{c.title}</h2>
-                <p className="mt-1.5 text-ink">{c.text}</p>
+                <p className="mt-1 leading-snug text-ink sm:mt-1.5 sm:leading-normal">{c.text}</p>
               </div>
-              <div>
+              <div className="max-sm:contents">
                 <p className="font-display text-3xl leading-none font-bold whitespace-nowrap text-navy">{price.range}</p>
-                <p className="mt-1.5 text-sm leading-snug text-muted">
+                <p className="text-sm leading-snug text-muted max-sm:col-span-2 max-sm:row-start-3 sm:mt-1.5">
                   Orientacinė kaina{company.demoMode && " (DEMO)"}: {price.work.charAt(0).toLowerCase() + price.work.slice(1)}, be medžiagų
                 </p>
               </div>
-              <Link to={`/paslaugos/${c.id}`} className="inline-flex min-h-11 items-center self-start font-bold text-navy underline decoration-amber decoration-2 underline-offset-4 hover:decoration-navy">
-                Plačiau apie paslaugą
+              <Link to={`/paslaugos/${c.id}`} className="inline-flex min-h-11 items-center self-start font-bold max-sm:col-start-2 max-sm:row-start-2 max-sm:-my-2 text-navy underline decoration-amber decoration-2 underline-offset-4 hover:decoration-navy">
+                Plačiau<span className="max-sm:sr-only">&nbsp;apie paslaugą</span>
               </Link>
             </div>
           );

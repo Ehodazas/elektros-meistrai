@@ -51,3 +51,4 @@ Neišgalvoti sertifikatų, garantijų, atsiliepimų, 24/7, atvykimo terminų. [D
 - 2026-12: hero perkrautas → antraštė −27 %, skydas žemesnis ir vientisas, nuotrauka ir laidas pašalinti, vietoj panelės – juosta. Telefone apatinė juosta pagrindiniame puslapyje pasirodo tik nuslinkus nuo hero mygtuko.
 - 2026-12: saugos skilties kairėje 112 perkeltas į stulpelio apačią, kad neliktų tuštumos.
 - 2026-12: hero skyde liko trys pagrindinės paslaugos, mažiau rėmelių; CTA ir saugos tekstai suvienodinti visoje svetainėje; smulkūs darbai sugrąžinti į paslaugų puslapį.
+- 2026-12: telefone visas hero (iki paskutinės nuorodos) telpa į 640 px – tiek lieka su matomomis naršyklės juostomis.

@@ -30,15 +30,15 @@ export default function Home() {
   return (
     <>
       {/* HERO – headline, one action, then the board across the full content width */}
-      <section className="bg-panel pb-10 lg:pb-16">
-        <div className="wrap pt-7 lg:pt-12">
+      <section className="bg-panel pb-2 sm:pb-10 lg:pb-16">
+        <div className="wrap pt-3.5 sm:pt-7 lg:pt-12">
           <h1 className="hero-title rise">
             Elektros darbai <span className="whitespace-nowrap">namams ir verslui</span>
           </h1>
-          <div className="rise rise-2 mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mt-4">
+          <div className="rise rise-2 mt-2 flex flex-col gap-3 sm:mt-3 sm:gap-5 sm:flex-row sm:items-end sm:justify-between lg:mt-4">
             <div>
               <p className="text-ink sm:text-lg">Prieš darbus suderiname kainą raštu.</p>
-              <dl className="mt-1 flex flex-wrap gap-x-3 text-[0.875rem] font-semibold text-navy min-[380px]:text-[0.95rem] sm:gap-x-6 sm:text-base">
+              <dl className="flex sm:mt-1 flex-wrap gap-x-3 text-[0.875rem] font-semibold text-navy min-[380px]:text-[0.95rem] sm:gap-x-6 sm:text-base">
                 <div>
                   <dt className="sr-only">Aptarnaujama teritorija</dt>
                   <dd>
@@ -54,9 +54,9 @@ export default function Home() {
             </div>
             <CallCta className="btn btn-primary shrink-0 lg:min-h-14 lg:px-8" />
           </div>
-          <div className="rise rise-3 mt-6 lg:mt-9">
+          <div className="rise rise-3 mt-3 sm:mt-6 lg:mt-9">
             <BreakerBoard />
-            <Link to="/paslaugos" className={`mt-3 ${linkCls}`}>Apšvietimas, renovacija ir kiti darbai</Link>
+            <Link to="/paslaugos" className={`sm:mt-3 ${linkCls}`}>Apšvietimas, renovacija ir kiti darbai</Link>
           </div>
         </div>
       </section>
