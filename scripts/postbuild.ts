@@ -76,7 +76,12 @@ function jsonLd(): string {
 const base = env.BASE_PATH || "/";
 const template = readFileSync(join(DIST, "index.html"), "utf8").replace(
   /<link rel="stylesheet"[^>]*href="([^"]+.css)"[^>]*>/,
-  (_tag, href: string) => `<style>${readFileSync(join(DIST, href.slice(base.length)), "utf8")}</style>`,
+  (_tag, href: string) => {
+    const css = readFileSync(join(DIST, href.slice(base.length)), "utf8");
+    // Every page uses all four small font files above the fold, so fetch them right away, not after layout.
+    const fonts = [...css.matchAll(/url\(([^)]+\.woff2)\)/g)].map((m) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${m[1]}" />`);
+    return `${fonts.join("")}<style>${css}</style>`;
+  },
 ).replace(
   // The content is already in the HTML, so let the browser paint it before it runs the app bundle.
   /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
