@@ -6,7 +6,7 @@ import subsetFont from "subset-font";
 const latin = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join("") + " ©·²³°±×óÓõÕäÄöÖüÜéÉ–—‘’“”…€";
 const ext = "ąčęėįšųūžĄČĘĖĮŠŲŪŽ" + "ćłńśźżĆŁŃŚŹŻ" + "āēģīķļņĀĒĢĪĶĻŅ" + "„‚→←−";
 mkdirSync("src/fonts", { recursive: true });
-for (const name of ["inter", "manrope"])
+for (const name of ["sofia-sans", "sofia-sans-condensed"])
   for (const [part, text] of [["latin", latin], ["latin-ext", ext]]) {
     // „ and arrows live in the latin file on Google's split, so subset them from both sources.
     const src = readFileSync(`node_modules/@fontsource-variable/${name}/files/${name}-${part}-wght-normal.woff2`);

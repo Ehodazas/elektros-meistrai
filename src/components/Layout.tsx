@@ -25,22 +25,6 @@ function useScrollOnNavigate() {
   }, [pathname, hash]);
 }
 
-/** Cursor-following glow on `.spotlight` cards (one listener for the whole page). */
-function useSpotlight() {
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.(".spotlight") as HTMLElement | null;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
-  }, []);
-}
-
 /** Fade the page in on client-side navigation – but not on the first (prerendered) load. */
 function usePageTransition(): string {
   const { pathname } = useLocation();
@@ -63,7 +47,6 @@ export default function Layout() {
   useScrollOnNavigate();
   useReveal();
   useImageWarmup();
-  useSpotlight();
   const transition = usePageTransition();
   const { pathname } = useLocation();
 

@@ -49,7 +49,7 @@ export default function IssueAssistant() {
   };
 
   const heading = (text: string) => (
-    <h3 ref={headingRef} tabIndex={-1} className="font-display text-xl font-extrabold text-white outline-none sm:text-2xl">
+    <h3 ref={headingRef} tabIndex={-1} className="font-display text-2xl font-extrabold text-white outline-none sm:text-2xl">
       {text}
     </h3>
   );

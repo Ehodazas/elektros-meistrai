@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="py-24 md:py-32">
       <div className="wrap max-w-2xl text-center">
         <p className="font-display text-7xl font-extrabold text-line">404</p>
-        <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">Puslapis nerastas</h1>
+        <h1 className="text-4xl font-extrabold sm:text-5xl">Puslapis nerastas</h1>
         <p className="mt-4 text-lg text-muted">
           Gali būti, kad nuoroda pasenusi arba adresas įvestas su klaida.
         </p>

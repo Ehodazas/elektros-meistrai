@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import PhoneLink from "./PhoneLink.tsx";
 import Photo from "./Photo.tsx";
 import type { PhotoKey } from "../data/photos.ts";
@@ -21,13 +20,13 @@ export default function CtaBand({
   return (
     <section className="defer-render py-12 md:py-24">
       <div className="wrap">
-        <div className="grid overflow-hidden rounded-md bg-blue text-white md:grid-cols-[1.2fr_1fr]">
+        <div className="grid overflow-hidden rounded-md bg-navy text-white md:grid-cols-[1.2fr_1fr]">
           <div className="p-8 sm:p-10 lg:p-14">
-            <h2 className="text-3xl font-extrabold text-white sm:text-4xl">{title}</h2>
+            <h2 className="text-4xl font-extrabold text-white sm:text-5xl">{title}</h2>
             <p className="mt-4 max-w-lg text-white">{text}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to={`/kontaktai${query}#uzklausa`} className="btn btn-primary">
-                Kviesti elektriką <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Kviesti elektriką
               </Link>
               <PhoneLink className="btn btn-outline-light" />
             </div>

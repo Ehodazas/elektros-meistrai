@@ -12,9 +12,18 @@
   --color-muted: #55657b;
   --color-line: #e2e8f0;
 
-  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  --font-display: "Sofia Sans Condensed Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Sofia Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-sans);
+
+  /* Distribution board: enclosure plastic, steel DIN rail, protective-earth conductor */
+  --color-panel: #e9edf1;
+  --color-rail: #b4bec9;
+  --color-earth-green: #2f8a4a;
+  --color-earth-yellow: #f2d13c;
+
+  /* Sofia Sans 400 loses the i-dot on 1x Windows screens; 500 stays clean. */
+  --font-weight-normal: 500;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -26,14 +35,14 @@
     scroll-padding-top: 6rem;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-size: 1rem;
-    line-height: 1.65;
+    @apply bg-paper text-ink font-sans font-normal antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
   h1, h2, h3, h4 {
     @apply font-display text-navy;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    letter-spacing: -0.005em;
+    line-height: 1;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -45,38 +54,39 @@
 }
 
 @layer components {
+  /* Headline as wide as the board: one line on desktop, two on phones. */
+  .hero-title { @apply font-extrabold; font-size: clamp(2.6rem, 13.2vw, 5rem); line-height: 0.92; }
+  @media (min-width: 1024px) { .hero-title { font-size: min(7.85vw, 6.2rem); white-space: nowrap; } }
+
+  /* --- Distribution board --- */
+  .board { @apply relative rounded-md bg-white p-2 shadow-[inset_0_0_0_1px_var(--color-rail),0_18px_30px_-26px_rgba(16,29,48,0.6)]; }
+  .din-rail { height: 2.5rem; background: radial-gradient(ellipse 14px 4px at 24px 50%, #8d99a6 98%, transparent) 0 0 / 48px 100%, linear-gradient(#d5dce3, var(--color-rail) 18%, #c7d0d9 50%, var(--color-rail) 82%, #97a3b0); }
+  .breaker { @apply relative flex cursor-pointer flex-col items-stretch rounded-sm text-center; }
+  .breaker-body { @apply flex items-center justify-center gap-3 rounded-t-sm bg-[#f6f7f8] px-1 py-2 sm:flex-col shadow-[inset_0_0_0_1px_#aab5c1] transition-colors sm:gap-2 sm:py-3; }
+  .breaker:hover .breaker-body { @apply bg-white; }
+  .screw { @apply hidden h-3 w-3 sm:block rounded-full bg-[#c3ccd5] shadow-[inset_0_0_0_1px_#8d99a6] sm:h-3.5 sm:w-3.5; background-image: linear-gradient(45deg, transparent 44%, #5d6b7a 44% 56%, transparent 56%); }
+  .breaker-rating { @apply font-display text-sm leading-none font-bold whitespace-nowrap text-muted sm:text-lg; }
+  .lever-slot { @apply relative block h-11 w-8 rounded-sm bg-[#3a4757] sm:h-16 sm:w-11; }
+  .lever { @apply absolute inset-x-1 bottom-1 h-5 rounded-[3px] bg-[#8996a5] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] sm:h-7; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+  .breaker[aria-selected="true"] .lever { @apply bg-amber; transform: translateY(-80%); }
+  @media (min-width: 640px) { .breaker[aria-selected="true"] .lever { transform: translateY(-100%); } }
+  .breaker-label { @apply block rounded-b-sm bg-white px-0.5 py-2 font-display leading-none font-bold text-navy shadow-[inset_0_0_0_1px_#aab5c1]; font-size: clamp(1.05rem, 2vw, 1.45rem); }
+  .breaker[aria-selected="true"] .breaker-label { @apply bg-navy text-white shadow-none; }
+
+  /* Protective earth conductor: green/yellow marks the safety section, nothing else. */
+  .earth-stripe { height: 0.9rem; background: repeating-linear-gradient(115deg, var(--color-earth-green) 0 34px, var(--color-earth-yellow) 34px 58px); }
+
   .wrap {
     @apply mx-auto w-full max-w-[77.5rem] px-4 sm:px-6 lg:px-8;
   }
-  /* Technical section identifier, e.g. "03 / Paslaugos": mono label with a junction node */
-  .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-blue;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-[7px] w-[7px] shrink-0 rotate-45 border-[1.5px] border-current;
-  }
-  .eyebrow::after {
-    content: "";
-    @apply h-px w-8 bg-current opacity-40;
-  }
-
-  /* Technical ruler divider – hairline with tick marks, drawn once when revealed */
-  .tech-rule {
-    @apply relative h-3 w-full;
-    background:
-      linear-gradient(var(--color-line), var(--color-line)) left bottom / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 40px) left bottom / 100% 6px no-repeat;
-  }
-  .tech-rule-dark { --color-line: rgba(255, 255, 255, 0.14); }
-
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 font-display text-[0.95rem] font-bold
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 font-sans text-[1.02rem] font-bold
       transition-[background-color,color,transform,box-shadow] duration-200 select-none;
   }
   .btn svg { flex-shrink: 0; }
   .btn:active { transform: translateY(1px); }
   .btn-primary { @apply bg-amber text-navy hover:bg-amber-dark; }
+  .btn-navy { @apply bg-navy text-white hover:bg-navy-2; }
   .btn-blue { @apply bg-blue text-white hover:bg-blue-dark; }
   .btn-outline { @apply border border-current bg-transparent hover:bg-navy hover:text-white hover:border-navy; }
   .btn-outline-light { @apply border border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10; }
@@ -117,58 +127,13 @@
 /* Mask reveal for photos: the image is uncovered from the bottom edge up */
 .reveal-ready [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--i, 0) * 80ms); }
 .reveal-ready [data-reveal="mask"].is-visible { clip-path: inset(0 0 0 0); }
-.reveal-ready .tech-rule[data-reveal] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
-.reveal-ready .tech-rule[data-reveal].is-visible { transform: none; }
 
-/* Signature wire along header edges – drawn once on load */
-@keyframes wire-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-.wire-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: wire-draw 1.4s 0.3s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-
-@keyframes node-pop {
-  0% { opacity: 0; transform: scale(0); }
-  70% { opacity: 1; transform: scale(1.4); }
-  100% { opacity: 1; transform: scale(1); }
-}
-.node-pop {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: node-pop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) both;
-}
-
-/* Cursor spotlight on cards (.spotlight; --mx/--my set by Layout) */
-.spotlight { position: relative; isolation: isolate; }
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgba(245, 184, 65, 0.16)), transparent 70%);
-  pointer-events: none;
-}
-.spotlight:hover::before { opacity: 1; }
-
-/* Shine sweep on primary buttons */
-.btn-primary, .btn-blue { position: relative; overflow: hidden; isolation: isolate; }
-.btn-primary::after, .btn-blue::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-}
-.btn-primary:hover::after, .btn-blue:hover::after { transform: translateX(120%); }
+/* Switching on a circuit: the wire runs down from the breaker, then the photo lights up. */
+.live-wire { --x: var(--x3); left: calc(var(--board-pad) + (100% - 2 * var(--board-pad)) * var(--x)); position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: var(--color-amber); transform-origin: top; animation: live-wire 0.22s var(--hero-delay, 0s) ease-in both; }
+@media (min-width: 640px) { .live-wire { --x: var(--x6); } }
+@keyframes live-wire { from { transform: scaleY(0); } to { transform: none; } }
+.light-up img { animation: light-up 0.45s calc(var(--hero-delay, 0s) + 0.16s) ease-out both; }
+@keyframes light-up { from { filter: brightness(0.28) saturate(0.5); } 35% { filter: brightness(0.75) saturate(0.8); } 45% { filter: brightness(0.5) saturate(0.7); } to { filter: none; } }
 
 /* Inquiry assistant step change */
 @keyframes assist-in {
@@ -184,25 +149,14 @@
 }
 .page-in { animation: page-in 0.4s ease-out both; }
 
-/* Slow zoom on hero photo */
-@keyframes kenburns {
-  from { transform: scale(1.04); }
-  to { transform: scale(1); }
-}
-@media (min-width: 768px) { .kenburns { animation: kenburns 9s ease-out both; } }
-
 /* Hero entrance – once on load */
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-/* Sequential hero entrance: 6 steps, ~0.9 s in total */
 .rise { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .rise-2 { animation-delay: 0.07s; }
 .rise-3 { animation-delay: 0.14s; }
-.rise-4 { animation-delay: 0.21s; }
-.rise-5 { animation-delay: 0.28s; }
-.rise-6 { animation-delay: 0.35s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -211,8 +165,7 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .kenburns, .wire-draw, .node-pop, .page-in, .assist-in { animation: none !important; }
-  .btn-primary::after, .btn-blue::after { display: none; }
+  .page-in, .assist-in, .live-wire, .light-up img { animation: none !important; }
 }
 
 /* Long home page: sections far below the fold are laid out only when they come near the viewport. */

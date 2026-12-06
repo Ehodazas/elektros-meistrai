@@ -73,7 +73,7 @@ export default function Header() {
   }, [open]);
 
   const desktopLink = ({ isActive }: { isActive: boolean }) =>
-    `relative py-2 font-display text-[0.93rem] font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-amber after:transition-transform after:duration-200 ${
+    `relative py-2 text-[1rem] font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-amber after:transition-transform after:duration-200 ${
       isActive ? "text-navy after:scale-x-100" : "text-muted hover:text-navy after:scale-x-0 hover:after:scale-x-100"
     }`;
 
@@ -100,7 +100,7 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3 lg:ml-6">
-          <PhoneLink className="hidden items-center gap-2 font-display text-[0.93rem] font-bold text-navy hover:text-blue xl:inline-flex" />
+          <PhoneLink className="hidden items-center gap-2 text-[1rem] font-bold text-navy hover:text-blue xl:inline-flex" />
           <CallCta className="btn btn-primary hidden sm:inline-flex" />
           <button
             ref={toggleRef}
@@ -138,7 +138,7 @@ export default function Header() {
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) =>
-                    `flex min-h-14 items-center justify-between py-3 font-display text-xl font-bold ${isActive ? "text-amber" : "text-white"}`
+                    `flex min-h-14 items-center justify-between py-3 font-display text-2xl font-bold ${isActive ? "text-amber" : "text-white"}`
                   }
                 >
                   {({ isActive }) => (

@@ -12,7 +12,7 @@ export default function PhoneCallout() {
           <Phone className="h-7 w-7" />
         </span>
         <div>
-          <h2 id="phone-callout-h" className="text-2xl font-extrabold">Greičiausia – paskambinti</h2>
+          <h2 id="phone-callout-h" className="text-3xl font-extrabold">Greičiausia – paskambinti</h2>
           <p className="mt-2 text-muted">
             Trumpai papasakokite situaciją – pasakysime, ar reikia apžiūros, ir suderinsime laiką.
             <span className="mt-1 flex items-center gap-1.5 text-sm">

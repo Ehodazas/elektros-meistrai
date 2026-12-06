@@ -36,7 +36,6 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        eyebrow="Atlikti darbai"
         title="Projektų pavyzdžiai"
         lead="Elektros instaliacijos, skydų, apšvietimo ir renovacijos darbų pavyzdžiai. Paspauskite projektą, kad pamatytumėte daugiau."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Atlikti darbai" }]}
@@ -94,7 +93,7 @@ export default function Projects() {
                     <span aria-hidden="true">·</span>
                     <span>{p.objectType}</span>
                   </p>
-                  <h2 className="mt-2 text-xl font-bold group-hover:text-blue">{p.title}</h2>
+                  <h2 className="mt-2 text-2xl font-bold group-hover:text-blue">{p.title}</h2>
                   <p className="mt-2 border-l-2 border-amber pl-3 text-[0.95rem] text-muted">
                     <span className="sr-only">Tikslas: </span>{p.objective}
                   </p>
@@ -149,7 +148,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             ))}
           </div>
           <div className="px-5 pt-5 pb-8 sm:px-7">
-            <h2 id="project-dialog-title" className="text-2xl font-extrabold sm:text-3xl">{project.title}</h2>
+            <h2 id="project-dialog-title" className="text-3xl font-extrabold sm:text-3xl">{project.title}</h2>
             <dl className="mt-6 grid border-t border-line md:grid-cols-[11rem_1fr]">
               <dt className="pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted md:border-b md:border-line md:pb-4">Darbų tipas</dt>
               <dd className="border-b border-line pt-1 pb-4 font-semibold text-navy md:pt-4">{categoryLabels[project.category]} · {project.objectType}</dd>

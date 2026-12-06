@@ -29,5 +29,6 @@ export default defineConfig({
     command: "npx vite preview --port 4173 --strictPort",
     url: "http://localhost:4173",
     reuseExistingServer: true,
+    timeout: 180_000,
   },
 });

@@ -10,8 +10,7 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        eyebrow="Paslaugos"
-        title="Elektros darbai namams ir verslui"
+        title="Kokius darbus atliekame"
         lead="Nuo vieno lizdo iki visos instaliacijos. Orientacines kainas rasite kainų puslapyje, tikslią sumą nurodome sąmatoje po apžiūros."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Paslaugos" }]}
       >
@@ -19,7 +18,7 @@ export default function Services() {
           <ul className="flex flex-wrap gap-2">
             {services.map((s) => (
               <li key={s.slug}>
-                <a href={`#${s.slug}`} className="inline-flex min-h-11 items-center rounded-sm border border-white/20 px-4 text-sm font-semibold text-white/85 hover:border-amber hover:text-white">
+                <a href={`#${s.slug}`} className="inline-flex min-h-11 items-center rounded-sm bg-white px-4 font-semibold text-navy shadow-[inset_0_0_0_1px_var(--color-rail)] hover:bg-navy hover:text-white">
                   {s.short}
                 </a>
               </li>
@@ -39,7 +38,7 @@ export default function Services() {
                 </span>
               </div>
               <div data-reveal>
-                <h2 id={`${s.slug}-h`} className="text-3xl font-extrabold sm:text-[2.25rem]">{s.title}</h2>
+                <h2 id={`${s.slug}-h`} className="text-4xl font-extrabold sm:text-5xl">{s.title}</h2>
                 <p className="mt-4 text-lg text-muted">{s.summary}</p>
 
                 <div className="mt-7 grid gap-7 sm:grid-cols-2">

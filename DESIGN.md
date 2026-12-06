@@ -1,63 +1,46 @@
 # ELEKTROS MEISTRAI – DESIGN.md (V2)
 
-Demo svetainė (ne realiai įmonei). Šaka `v2`, gyva adresu `/elektros-meistrai/v2/`. V1 (šaka `main`) nekeičiama.
+Demo svetainė (ne realiai įmonei). Šaka `v2`, adresas `/elektros-meistrai/v2/`. V1 (šaka `main`) nekeičiama.
 
-## Koncepcija
-**Techninis tikslumas.** Elektros instaliacijos brėžinio kalba: sunumeruotos sekcijų žymės, mono etiketės,
-liniuotės skirtukai, grandinės linijos. Ramus, profesionalus tonas – ne „technologijų startuolis“.
+## Concept
+**Elektros skydas.** Paslaugos yra automatai: lankytojas įjungia, ko jam reikia, ir ta „grandinė“ užsidega – nuotrauka, darbai, kaina.
+Viskas remiasi tikrais elektriko daiktais: skydo plastikas, DIN bėgelis, automato svirtelė, geltonai žalias įžeminimo laidas, sąmata.
 
-## Identitetas (išlaikomas)
-- Spalvos: navy `#101D30`, mėlyna `#2563EB`, gintarinė `#F5B841` (tik CTA ir akcentai), popierius `#F8FAFC`, ink `#1E293B`, linija `#E2E8F0`.
-- Šriftai: Manrope (antraštės), Inter (tekstas), sistemos mono (etiketės, kodai). Visi su LT diakritikais.
-- Kampai 4–6 px, jokio glassmorphism, jokių gradientinių „blob'ų“.
+## Registry differentiation
+- Hero: šviesus, be nuotraukos fone ir gradiento; viena antraštės eilutė per visą skydo plotį. Registre 7 iš 11 hero – tamsi nuotrauka su tekstu kairėje.
+- Struktūra: skydas → sauga → sąmata → darbai → DUK → skambutis. Nėra paslaugų kortelių, žingsnių juostos su ikonomis ir trijų projektų kortelių.
+- Šriftas: Sofia Sans Condensed + Sofia Sans (registre nenaudoti; Manrope ir Inter atsisakyta).
+- Nėra etikečių virš antraščių, sekcijų numerių ir spalvoto žodžio antraštėje.
+- Sąmoningai likę iš ankstesnės V2: navy ir gintarinė spalvos, logotipas, asistentas „Kokia elektros problema?“, turinys.
 
-## Pirmas ekranas (V2 audito sprendimai)
-- Turi būti matoma be slinkimo (360×640 ir 1366×768): paslaugos, aptarnaujama teritorija, darbo laikas, pagrindinis CTA.
-- Pagrindinis CTA **„Kviesti elektriką“** (su telefonu – `tel:`, be jo – užklausos forma). Antrinis – **„Paslaugos ir kainos“**.
-- Antraštė trumpesnė telefone, aprašymas po CTA tik dideliuose ekranuose.
+## Signature element – `@board`
+Skydelis (`BreakerBoard.tsx`). Atsako į klausimą „ar darote tai, ko man reikia, ir kiek tai maždaug kainuoja?“.
+6 automatai = skirtukai (tab): pelė, lietimas, rodyklės. Telefone du bėgeliai po tris. Ant korpusų – tokioms grandinėms įprasti nominalai.
 
-## Struktūra
-Pagrindinis: hero → pažadai → 01 paslaugos (vitrina) → 02 gedimai ir sauga + užklausos asistentas → 03 objektai → 04 atlikti darbai → 05 darbo eiga → 06 DUK → CTA.
-Vidiniai: paslaugos (+5 detalūs), **kainos (nauja)**, atlikti darbai, apie mus, kontaktai, privatumas.
+## Composition
+- Viena ašis: antraštė, skydas ir panelė vienodo pločio; gintarinis laidas jungia įjungtą automatą su panele.
+- Geltonai žalia juosta naudojama **tik** saugos sekcijai (apsauginio laido spalvos).
+- „Pirma sąmata, tada darbai“: dokumento pavyzdys šalia keturių tikros sekos žingsnių.
+- Darbai: viena didelė nuotrauka ir sąrašas, ne kortelės. Vidinių puslapių antraštės stovi ant DIN bėgelio.
 
-## Signatūra
-1. Užklausos asistentas „Kokia elektros problema?“ (P-01…P-07, 3 žingsniai, saugūs patarimai, 112 įspėjimas, formos užpildymas).
-2. Grandinės linijos hero dalyje nusipiešia vieną kartą; po to **vienas** srovės impulsas prabėga laidu (ne ciklas).
-3. Darbo eigos „laidas“, kuris pildosi slenkant.
+## Tokens
+navy `#101D30`, gintarinė `#F5B841` (įjungta / veiksmas), skydo plastikas `#E9EDF1`, bėgelis `#B4BEC9`, popierius `#F8FAFC`, įžeminimas `#2F8A4A` + `#F2D13C`, mėlyna `#2563EB` (tik formų elementai).
+Pagrindinio teksto svoris 500 – 400 paprastuose Windows ekranuose iškraipo „i“ taškelį.
 
-## Motion plan (intensyvumas ~4/10)
-| Vieta | Animacija | Trukmė |
-|---|---|---|
-| Hero | Eilės tvarka: žymė → H1 → tekstas → CTA → faktai; linijos piešiasi, mazgai įsižiebia, vienas impulsas | ~0,9 s iš viso |
-| Sekcijų antraštės | Liniuotė nusipiešia iš kairės, tekstas – iš apačios | 0,5–0,9 s |
-| Paslaugos (vitrina) | Hover/focus: numeris ir rodyklė, nuotraukos keitimas su mastelio sumažėjimu | 0,3–0,7 s |
-| Kortelės (papildomos paslaugos) | Ikona pasisuka, šviesos dėmė seka pelę | 0,3 s |
-| Projektai | Įslinkimas skirtingomis kryptimis (ne vienodas fade-up) | 0,5 s |
-| Darbo eiga | Linija pildosi pagal slinkimą | – |
-| Asistentas | Žingsnių keitimas (10 px slinktis + fade) | 0,25 s |
-Visur: `prefers-reduced-motion` – be animacijų, turinys matomas. Jokio scroll hijacking, jokių nuolatinių ciklų.
-Atsidengimas paremtas pozicija, ne tik IntersectionObserver, todėl greitai slenkant tuščių sekcijų nelieka.
+## Photography
+Daiktai ir rezultatas (šviečianti virtuvė, skydas, rankos prie laidų, namas prieblandoje), ne portretai. Visos nuotraukos – Pexels, [DEMO].
+
+## Motion plan
+Viena surežisuota akimirka: svirtelė → laidas nusileidžia (0,22 s) → nuotrauka sumirksi ir užsidega (0,45 s). Užkrovus – iš viso ~1 s, paspaudus – iškart.
+Kita: asistento žingsnių keitimas, sąmatos įslinkimas, projektų nuotraukų atidengimas. Su `prefers-reduced-motion` – be animacijų, viskas matoma.
 
 ## Business functionality
-- Skambinimo CTA visur (header, mobilioji juosta, hero, paslaugų puslapiai, poraštė); be tikro numerio – nuoroda į kontaktus su DEMO žyme.
-- Užklausos forma: validacija LT, demo režimas be apsimestinio „išsiųsta“, paslaugos/problemos perkėlimas iš URL.
-- Greita perskambinimo forma (suskleidžiama telefone).
-- Užklausos asistentas → užpildyta forma.
-- Projektų filtrai + peržiūros langas.
-- Kainų puslapis: kainodaros principai + pavyzdiniai intervalai **[DEMO]**, kiekviena eilutė veda į formą su paslauga.
+`@board` skydelis · `@assistant` gedimo asistentas → užpildyta forma · `@form` užklausa (validacija, sąžiningas demo režimas) · `@prices` kainos → forma ·
+`@cta` skambutis, teritorija ir laikas pirmame ekrane · `@nav` nuorodos ir meniu · `@motion` · `@layout`.
 
 ## Turinio taisyklės
-Neišgalvoti sertifikatų, garantijų trukmių, atsiliepimų, darbo 24/7, atvykimo terminų. Demo duomenys (teritorija, kainos) pažymėti „DEMO“.
+Neišgalvoti sertifikatų, garantijų, atsiliepimų, 24/7, atvykimo terminų. [DEMO]: teritorija, darbo laikas, kainos, sąmatos pavyzdys, projektai.
 
-## Konkurentų analizė (2026-12)
-- LT (pelnoruna.lt, mindeselektra.lt, elektrikaskaunas.lt, elektrik.lt, urbanfix.lt kainų gidas): klientai ieško **kainų intervalų** ir
-  **aptarnaujamų rajonų** – mūsų svetainėje to trūko. Kainos rinkoje skelbiamos „nuo … €“ arba intervalais, medžiagos atskirai.
-- Užsienis (alldayelectrician.com, elcofix.uk): skambutis + užklausa pirmame ekrane, atskiras teritorijų puslapis,
-  „kaina suderinama prieš darbus“ kaip pažadas. Vengtina: karuselės, jaustukai, perkrauti sertifikatų ženklai.
-- Agentūros: Vizible – viena stipri interaktyvi signatūra, labai saikinga tipografija; Evolvia – didelė tipografija,
-  žodžių atsiradimas eilės tvarka, demonstracinės skaičiuoklės. Webloom svetainė audito metu neatsidarė.
-  Perimta idėja: viena aiški signatūra + nuoseklus hero atsiradimas. Neperimta: Lenis „smooth scroll“ (keičia natūralų slinkimą).
-
-## Sąmoningi persidengimai su registru
-Tamsus nuotraukos hero ir numeruotos žymės kartojasi registre – tai V1/V2 identitetas, kurį užsakovas paprašė išlaikyti.
-Skirtumas: CTA pora pakeista į „Kviesti elektriką / Paslaugos ir kainos“, signatūra – asistentas ir grandinės impulsas.
+## Decisions log
+- 2026-12: konkurentai (pelnoruna, mindeselektra, elektrikaskaunas, elektrik.lt, urbanfix) – trūko kainų ir teritorijos; pridėta.
+- 2026-12: V2 atrodė panaši į kitus projektus → hero ir pagrindinio puslapio struktūra perkurti aplink skydelį.

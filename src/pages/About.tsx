@@ -50,7 +50,6 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="Apie mus"
         title="Elektros darbai be netikėtumų"
         lead={`${company.name} – elektros instaliacijos ir remonto paslaugos namams ir verslui. Mums svarbu, kad darbai būtų atlikti saugiai, tvarkingai ir taip, kaip sutarta.`}
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Apie mus" }]}
@@ -63,8 +62,7 @@ export default function About() {
             <Photo name="cablesHands" alt="Elektriko rankos replėmis karpo ir rūšiuoja spalvotus laidus" sizes="(min-width: 1024px) 600px, 100vw" priority />
           </div>
           <div>
-            <p className="eyebrow">Mūsų požiūris</p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Gera elektros instaliacija yra ta, apie kurią negalvojate</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Gera elektros instaliacija yra ta, apie kurią negalvojate</h2>
             <div className="prose-lt mt-5 text-lg text-muted">
               <p>
                 Ji tiesiog veikia: automatai neišsijungia be priežasties, lizdai yra ten, kur jų reikia, o prireikus pridėti
@@ -83,14 +81,13 @@ export default function About() {
       <section className="border-y border-line bg-white py-16 md:py-24">
         <div className="wrap">
           <div className="max-w-2xl">
-            <p className="eyebrow">Kaip dirbame</p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Principai, kurių laikomės kiekviename objekte</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Principai, kurių laikomės kiekviename objekte</h2>
           </div>
           <ul className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {principles.map((p, i) => (
               <li key={p.title} data-reveal style={stagger(i % 3)} className="border-t-2 border-navy pt-6">
                 <p.icon className="h-6 w-6 text-blue" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-bold">{p.title}</h3>
+                <h3 className="mt-4 text-2xl font-bold">{p.title}</h3>
                 <p className="mt-2 text-muted">{p.text}</p>
               </li>
             ))}
@@ -110,8 +107,7 @@ export default function About() {
             </div>
           </div>
           <div>
-            <p className="eyebrow">Objektai</p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Nuo buto iki komercinių patalpų</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Nuo buto iki komercinių patalpų</h2>
             <p className="mt-5 text-lg text-muted">
               Būste dažniausiai dirbame kartu su remontu: keičiame instaliaciją, skydus, montuojame apšvietimą. Komercinėse
               patalpose prisitaikome prie nuomininkų darbo laiko, saugumo reikalavimų ir pastato administratoriaus taisyklių.
@@ -127,8 +123,7 @@ export default function About() {
       <section className="border-y border-line bg-white py-16 md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start" data-reveal="left">
-            <p className="eyebrow">Kodėl profesionalas</p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Elektra – ne ta sritis, kur verta taupyti ant kokybės</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Elektra – ne ta sritis, kur verta taupyti ant kokybės</h2>
             <p className="mt-5 text-lg text-muted">
               Elektros darbų klaidos dažnai nematomos iš karto, bet gali kainuoti brangiai. Todėl verta juos patikėti
               žmonėms, kurie dirba atsakingai ir paaiškina savo sprendimus.
@@ -144,7 +139,7 @@ export default function About() {
                   <r.icon className="h-6 w-6" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold">{r.title}</h3>
+                  <h3 className="text-2xl font-bold">{r.title}</h3>
                   <p className="mt-2 text-muted">{r.text}</p>
                 </div>
               </li>
@@ -158,7 +153,7 @@ export default function About() {
         <section id="demo" className="pb-4">
           <div className="wrap">
             <div className="rounded-md border border-dashed border-slate-400 bg-white p-6 sm:p-8">
-              <h2 className="text-xl font-bold">Apie šią demonstracinę svetainę</h2>
+              <h2 className="text-2xl font-bold">Apie šią demonstracinę svetainę</h2>
               <p className="mt-3 text-muted">
                 „{company.name}“ yra išgalvota įmonė, sukurta tik kaip svetainės pavyzdys. Svetainėje nenurodoma darbo patirtis,
                 darbuotojų skaičius, kvalifikacijos, atestatai, licencijos ar apdovanojimai, nes jų nėra – realiai įmonei juos

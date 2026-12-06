@@ -89,7 +89,7 @@ test("@cta call CTA, area and hours visible without scrolling on home", async ({
   const hero = page.locator("main section").first();
   const cta = hero.getByRole("link", { name: "Kviesti elektriką" });
   await expect(cta).toBeVisible();
-  await expect(hero.getByRole("link", { name: /Paslaugos ir kainos/ })).toBeVisible();
+  await expect(hero.getByRole("link", { name: "Kainos", exact: true })).toBeVisible();
   await expect(hero.getByText("Vilnius ir Vilniaus rajonas")).toBeVisible();
   await expect(hero.getByText(/8:00–18:00/)).toBeVisible();
   const vh = page.viewportSize()!.height;
@@ -188,6 +188,32 @@ test("@assistant problem choice pre-fills the inquiry form", async ({ page }) =>
   await expect(form.getByText("Pasirinkta problema")).toBeVisible();
 });
 
+test("@board breakers switch the service panel and pre-select the form", async ({ page }) => {
+  await page.goto("/");
+  const board = page.getByRole("tablist", { name: "Paslaugos" });
+  await expect(board.getByRole("tab")).toHaveCount(6);
+  await expect(board.getByRole("tab", { name: "Apšvietimas" })).toHaveAttribute("aria-selected", "true");
+  await board.getByRole("tab", { name: "Skydai" }).click();
+  await expect(page.getByRole("tabpanel")).toHaveCount(1);
+  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Elektros skydų montavimas");
+
+  // The wire starts under the middle of the switched-on breaker.
+  const tab = (await board.getByRole("tab", { name: "Skydai" }).boundingBox())!;
+  const wire = (await page.locator(".live-wire").boundingBox())!;
+  expect(Math.abs(tab.x + tab.width / 2 - (wire.x + wire.width / 2))).toBeLessThanOrEqual(6);
+
+  // Labels fit on their breakers.
+  const clipped = await board.locator(".breaker-label").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+  expect(clipped).toBe(0);
+
+  // Keyboard: arrows move and switch.
+  await page.keyboard.press("ArrowLeft");
+  await expect(board.getByRole("tab", { name: "Gedimai" })).toBeFocused();
+  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Elektros gedimų diagnostika");
+  await page.getByRole("tabpanel").getByRole("link", { name: "Gauti pasiūlymą" }).click();
+  await expect(page.getByRole("form", { name: "Užklausos forma" }).locator('[name="paslauga"]')).toHaveValue("Gedimų šalinimas");
+});
+
 test("@prices price row opens the form with the service selected", async ({ page }) => {
   await page.goto("/kainos/");
   await expect(page.getByText("DEMO.").first()).toBeVisible();
@@ -212,7 +238,7 @@ test("@motion hero enters in sequence within ~1 s", async ({ page }) => {
   test.skip(page.viewportSize()!.width !== 1366, "run once");
   await page.goto("/");
   const ends = await page.evaluate(() =>
-    [...document.querySelectorAll(".rise")].map((e) => {
+    [...document.querySelectorAll(".rise, .live-wire, [role=tabpanel]:not([hidden]) .light-up img")].map((e) => {
       const cs = getComputedStyle(e);
       return parseFloat(cs.animationDelay) + parseFloat(cs.animationDuration);
     }),

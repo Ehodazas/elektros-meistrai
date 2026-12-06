@@ -10,7 +10,6 @@ export default function Prices() {
   return (
     <>
       <PageHeader
-        eyebrow="Kainos"
         title="Kiek kainuoja elektros darbai"
         lead="Orientaciniai įkainiai dažniausiems darbams ir tai, kas lemia galutinę kainą. Tikslią sumą nurodome raštiškoje sąmatoje po apžiūros."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Kainos" }]}
@@ -19,7 +18,7 @@ export default function Prices() {
           <ul className="flex flex-wrap gap-2">
             {priceGroups.map((g) => (
               <li key={g.id}>
-                <a href={`#${g.id}`} className="inline-flex min-h-11 items-center rounded-sm border border-white/20 px-4 text-sm font-semibold text-white/85 hover:border-amber hover:text-white">
+                <a href={`#${g.id}`} className="inline-flex min-h-11 items-center rounded-sm bg-white px-4 font-semibold text-navy shadow-[inset_0_0_0_1px_var(--color-rail)] hover:bg-navy hover:text-white">
                   {g.title}
                 </a>
               </li>
@@ -43,8 +42,8 @@ export default function Prices() {
 
             {priceGroups.map((g) => (
               <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 [&+&]:mt-12">
-                <h2 id={`${g.id}-h`} className="text-2xl font-extrabold">{g.title}</h2>
-                <div className="tech-rule mt-3" data-reveal aria-hidden="true" />
+                <h2 id={`${g.id}-h`} className="text-3xl font-extrabold">{g.title}</h2>
+                
                 <table className="mt-2 w-full text-left text-[0.95rem]">
                   <caption className="sr-only">{g.title}: darbai, matavimo vienetas ir orientacinė kaina be medžiagų</caption>
                   <thead className="sr-only">
@@ -78,7 +77,7 @@ export default function Prices() {
           </div>
 
           <aside aria-labelledby="factors-h" className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="factors-h" className="text-xl font-extrabold">Kas lemia kainą</h2>
+            <h2 id="factors-h" className="text-2xl font-extrabold">Kas lemia kainą</h2>
             <ul className="mt-5 space-y-5">
               {priceFactors.map((f) => (
                 <li key={f.title} className="border-l-2 border-amber pl-4">
@@ -89,7 +88,7 @@ export default function Prices() {
             </ul>
 
             <div className="mt-8 rounded-md bg-navy p-6 text-white">
-              <p className="font-display text-lg font-bold text-white">Kaip gauti tikslią kainą</p>
+              <p className="font-display text-xl font-bold text-white">Kaip gauti tikslią kainą</p>
               <ul className="mt-3 space-y-2 text-[0.95rem] text-white/80">
                 {["Aprašote darbus ar atsiunčiate nuotraukų", "Smulkius darbus įvertiname iš karto", "Didesniems – apžiūra ir raštiška sąmata", "Kaina nesikeičia be jūsų sutikimo"].map((t) => (
                   <li key={t} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />{t}</li>

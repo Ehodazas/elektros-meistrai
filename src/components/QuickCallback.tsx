@@ -53,7 +53,7 @@ export default function QuickCallback() {
           <PhoneCall className="h-5 w-5" />
         </span>
         <div>
-          <h2 className="text-xl font-extrabold">Perskambinsime jums</h2>
+          <h2 className="text-2xl font-extrabold">Perskambinsime jums</h2>
           <p className="text-sm text-muted">Palikite numerį – susisieksime darbo metu.</p>
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function QuickCallback() {
             setExpanded(true);
             setTimeout(() => document.getElementById(`${uid}-v`)?.focus(), 0);
           }}
-          className="btn btn-blue mt-5 w-full lg:hidden"
+          className="btn btn-navy mt-5 w-full lg:hidden"
           aria-controls={`${uid}-form`}
           aria-expanded={false}
         >
@@ -119,7 +119,7 @@ export default function QuickCallback() {
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <input tabIndex={-1} autoComplete="off" name="imone" value={trap} onChange={(e) => setTrap(e.target.value)} />
         </div>
-        <button type="submit" className="btn btn-blue w-full" disabled={status === "sending"}>
+        <button type="submit" className="btn btn-navy w-full" disabled={status === "sending"}>
           {status === "sending" ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Siunčiama…</> : "Prašyti perskambinti"}
         </button>
         <p className="text-xs text-muted">

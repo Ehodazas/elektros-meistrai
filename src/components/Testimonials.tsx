@@ -8,8 +8,7 @@ export default function Testimonials() {
   return (
     <section className="bg-paper py-16 md:py-24">
       <div className="wrap">
-        <p className="eyebrow" data-reveal>Atsiliepimai</p>
-        <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl" data-reveal>Ką sako klientai</h2>
+        <h2 className="text-4xl font-extrabold sm:text-5xl" data-reveal>Ką sako klientai</h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {company.testimonials.map((t, i) => (
             <li key={t.name + i} data-reveal style={stagger(i % 3)}
