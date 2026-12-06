@@ -117,8 +117,8 @@ export const projects: Project[] = [
       "Pavyzdyje aprašomas namo lauko apšvietimas: fasado ir įėjimo šviestuvai, takų apšvietimas, lauko lizdai terasoje ir valdymas prieblandos jutikliu bei laikmačiu.",
     scope: ["Fasado ir įėjimo šviestuvai", "Takų apšvietimas", "Lauko lizdai", "Prieblandos jutiklis ir laikmatis"],
     images: [
-      { key: "houseDusk", alt: "Namas sutemus su įjungtu lauko apšvietimu" },
-      { key: "housePorch", alt: "Medinio namo prieangis su šiltu lauko apšvietimu naktį" },
+      { key: "houseDusk", alt: "Šiuolaikinis namas tarp pušų su apšviestu įėjimu prieblandoje" },
+      { key: "housePorch", alt: "Medinio namo terasa su lauko šviestuvu" },
     ],
   },
   {

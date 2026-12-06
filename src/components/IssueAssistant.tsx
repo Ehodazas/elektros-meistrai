@@ -203,7 +203,7 @@ export default function IssueAssistant() {
         )}
       </div>
 
-      <div className="flex items-center gap-2 border-t border-white/10 px-5 py-3 text-xs text-white/55 sm:px-6">
+      <div className="flex flex-wrap items-center gap-x-2 border-t border-white/10 px-5 py-3 text-xs text-white/70 sm:px-6">
         <Phone className="h-3.5 w-3.5" aria-hidden="true" />
         Norite iškart pasikalbėti?
         <PhoneLink showIcon={false} className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-white/85 hover:text-amber" />

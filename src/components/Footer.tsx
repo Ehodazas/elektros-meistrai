@@ -10,13 +10,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-navy text-white/75">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
-        <div>
+      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:py-14 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-5 max-w-xs text-[0.95rem]">
             Elektros instaliacija, gedimų diagnostika, elektros skydai ir apšvietimas namams ir verslui.
           </p>
-          <Link to="/kontaktai#uzklausa" className="btn btn-primary mt-6">Gauti pasiūlymą</Link>
+          <Link to="/kontaktai#uzklausa" className="btn btn-primary mt-6">Kviesti elektriką</Link>
         </div>
 
         <nav aria-label="Svetainės puslapiai">
@@ -41,7 +41,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-white">Kontaktai</h2>
           <ul className="mt-4 space-y-3 text-[0.95rem]">
             <li>

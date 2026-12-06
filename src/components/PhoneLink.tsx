@@ -20,7 +20,7 @@ export default function PhoneLink({ className = "", label, showIcon = true, icon
     return (
       <a href={`tel:${company.phone}`} className={className} aria-label={`Skambinti ${company.phoneDisplay || company.phone}`}>
         {showIcon && <Phone className={iconClassName} aria-hidden="true" />}
-        <span>{label ?? (company.phoneDisplay || company.phone)}</span>
+        <span className="whitespace-nowrap">{label ?? (company.phoneDisplay || company.phone)}</span>
       </a>
     );
   }
@@ -31,7 +31,7 @@ export default function PhoneLink({ className = "", label, showIcon = true, icon
       title="Demonstracinis numeris – skambinimas išjungtas"
     >
       {showIcon && <Phone className={iconClassName} aria-hidden="true" />}
-      <span>{label ?? placeholders.phone}</span>
+      <span className="whitespace-nowrap">{label ?? placeholders.phone}</span>
       <span className="rounded-sm border border-current/50 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider">
         demo
       </span>

@@ -15,7 +15,7 @@ export default function ServicesShowcase() {
 
   return (
     <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-      <ol className="grid gap-5 sm:grid-cols-2 lg:block lg:gap-0 lg:border-t lg:border-line">
+      <ol className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:block lg:gap-0 lg:border-t lg:border-line">
         {services.map((s, i) => {
           const on = i === active;
           return (
@@ -24,11 +24,11 @@ export default function ServicesShowcase() {
                 to={`/paslaugos/${s.slug}`}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group img-zoom flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-blue/50 hover:shadow-[0_18px_40px_-24px_rgba(16,29,48,0.45)] lg:h-auto lg:flex-row lg:items-center lg:gap-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2 lg:py-6 lg:hover:translate-y-0 lg:hover:shadow-none"
+                className="group img-zoom flex h-full overflow-hidden sm:flex-col rounded-md border border-line bg-paper transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-blue/50 hover:shadow-[0_18px_40px_-24px_rgba(16,29,48,0.45)] lg:h-auto lg:flex-row lg:items-center lg:gap-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2 lg:py-6 lg:hover:translate-y-0 lg:hover:shadow-none"
               >
                 {/* Card image – phones/tablets only */}
-                <div className="aspect-[16/10] overflow-hidden lg:hidden">
-                  <Photo name={s.image} alt={s.imageAlt} sizes="(min-width: 640px) 50vw, 100vw" />
+                <div className="relative w-28 shrink-0 overflow-hidden sm:aspect-[16/10] sm:w-auto lg:hidden">
+                  <Photo name={s.image} alt={s.imageAlt} sizes="(min-width: 640px) 50vw, 112px" className="absolute inset-0" />
                 </div>
                 <span
                   className={`hidden w-14 shrink-0 font-display text-4xl font-extrabold tabular-nums transition-colors duration-300 lg:block ${
@@ -37,7 +37,7 @@ export default function ServicesShowcase() {
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="flex flex-1 flex-col p-5 lg:p-0">
+                <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5 lg:p-0">
                   <span className="font-display text-xs font-bold text-blue lg:hidden">{String(i + 1).padStart(2, "0")}</span>
                   <h3
                     className={`mt-1 text-lg font-bold transition-colors duration-300 lg:mt-0 lg:text-[1.65rem] lg:font-extrabold ${
@@ -47,11 +47,11 @@ export default function ServicesShowcase() {
                     {s.title}
                   </h3>
                   <p
-                    className={`mt-2 text-[0.95rem] text-muted lg:grid lg:transition-[grid-template-rows,opacity,margin] lg:duration-500 ${
+                    className={`mt-1 text-[0.92rem] text-muted sm:mt-2 sm:text-[0.95rem] lg:grid lg:transition-[grid-template-rows,opacity,margin] lg:duration-500 ${
                       on ? "lg:mt-2 lg:grid-rows-[1fr] lg:opacity-100" : "lg:mt-0 lg:grid-rows-[0fr] lg:opacity-0"
                     }`}
                   >
-                    <span className="line-clamp-3 lg:overflow-hidden lg:line-clamp-none">{s.summary}</span>
+                    <span className="line-clamp-2 sm:line-clamp-3 lg:overflow-hidden lg:line-clamp-none">{s.summary}</span>
                   </p>
                 </div>
                 <ArrowUpRight

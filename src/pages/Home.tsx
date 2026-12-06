@@ -134,7 +134,7 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="border-t border-line bg-white py-16 md:py-24">
+      <section className="border-t border-line bg-white py-12 md:py-24">
         <div className="wrap">
           <div className="tech-rule mb-10" data-reveal aria-hidden="true" />
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
@@ -150,19 +150,19 @@ export default function Home() {
           <ServicesShowcase />
 
           {/* Extra services */}
-          <div className="mt-16">
+          <div className="mt-10 md:mt-16">
             <h3 className="text-2xl font-extrabold" data-reveal>Taip pat atliekame</h3>
             <ul className="mt-6 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {extraServices.map((x, i) => {
                 const Icon = extraIcons[x.icon];
                 return (
-                  <li key={x.title} data-reveal style={stagger(i % 3)} className="spotlight group flex gap-4 bg-white p-6 [--spot:rgba(37,99,235,0.09)]">
+                  <li key={x.title} data-reveal style={stagger(i % 3)} className="spotlight group flex items-center gap-4 bg-white p-4 sm:items-start sm:p-6 [--spot:rgba(37,99,235,0.09)]">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-sm bg-navy text-amber transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" aria-hidden="true">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
                       <p className="font-display font-bold text-navy">{x.title}</p>
-                      <p className="mt-1 text-[0.93rem] text-muted">{x.text}</p>
+                      <p className="mt-1 hidden text-[0.93rem] text-muted sm:block">{x.text}</p>
                     </div>
                   </li>
                 );
@@ -173,7 +173,7 @@ export default function Home() {
       </section>
 
       {/* URGENT SIGNS + ISSUE ASSISTANT */}
-      <section id="problema" aria-labelledby="urgent-h" className="scroll-mt-24 bg-navy py-16 text-white md:py-24">
+      <section id="problema" aria-labelledby="urgent-h" className="scroll-mt-24 bg-navy py-12 text-white md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
           <div data-reveal="left">
             <p className="eyebrow !text-amber">02 / Gedimai ir sauga</p>
@@ -182,7 +182,8 @@ export default function Home() {
               Tokie gedimai gali kelti gaisro ar elektros smūgio pavojų. Nebandykite jų taisyti patys ir nelaikykite
               išmušusio automato jėga.
             </p>
-            <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
+            {/* On phones the assistant right below lists the same problems */}
+            <ul className="mt-7 hidden divide-y divide-white/10 border-y border-white/10 md:block">
               {urgentSigns.map((u) => (
                 <li key={u.title} className="flex items-center gap-4 py-3.5">
                   <u.icon className="h-5 w-5 shrink-0 text-amber" aria-hidden="true" />
@@ -209,7 +210,7 @@ export default function Home() {
       </section>
 
       {/* RESIDENTIAL / COMMERCIAL */}
-      <section className="defer-render py-16 md:py-24">
+      <section className="defer-render py-12 md:py-24">
         <div className="wrap">
           <div className="max-w-2xl" data-reveal>
             <p className="eyebrow">03 / Objektai</p>
@@ -238,13 +239,13 @@ export default function Home() {
                 <div className="aspect-[16/9] overflow-hidden">
                   <Photo name={b.photo} alt={b.alt} sizes="(min-width: 768px) 600px, 100vw" />
                 </div>
-                <div className="flex flex-1 flex-col p-7 sm:p-9">
+                <div className="flex flex-1 flex-col p-5 sm:p-9">
                   <div className="flex items-center gap-3">
                     <b.icon className="h-6 w-6 text-blue" aria-hidden="true" />
                     <h3 className="text-2xl font-extrabold">{b.title}</h3>
                   </div>
                   <p className="mt-3 text-muted">{b.text}</p>
-                  <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                  <ul className="mt-6 hidden gap-2.5 sm:grid sm:grid-cols-2">
                     {b.items.map((it) => (
                       <li key={it} className="flex items-start gap-2 text-[0.95rem]">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
@@ -260,7 +261,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS */}
-      <section className="defer-render bg-navy py-16 text-white md:py-24">
+      <section className="defer-render bg-navy py-12 text-white md:py-24">
         <div className="wrap">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
             <div>
@@ -277,9 +278,10 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {/* Phones: swipe sideways with native scrolling; from 768 px a three-column grid */}
+          <ul className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {featured.map((p, i) => (
-              <li key={p.id} data-reveal style={stagger(i)}>
+              <li key={p.id} data-reveal style={stagger(i)} className="w-[78%] shrink-0 snap-center md:w-auto">
                 <Link to={`/atlikti-darbai?projektas=${p.id}`} className="img-zoom group block">
                   <div data-reveal="mask" className="aspect-[4/5] overflow-hidden rounded-md bg-navy-2">
                     <Photo name={p.images[0].key} alt={p.images[0].alt} sizes="(min-width: 768px) 33vw, 100vw" />
@@ -295,7 +297,7 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="defer-render py-16 md:py-24">
+      <section className="defer-render py-12 md:py-24">
         <div className="wrap">
           <div className="tech-rule mb-10" data-reveal aria-hidden="true" />
           <div className="max-w-2xl" data-reveal>

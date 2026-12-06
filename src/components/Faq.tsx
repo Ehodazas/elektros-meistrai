@@ -5,7 +5,7 @@ import PhoneLink from "./PhoneLink.tsx";
 
 export default function Faq() {
   return (
-    <section aria-labelledby="duk-h" className="defer-render py-16 md:py-24">
+    <section aria-labelledby="duk-h" className="defer-render py-12 md:py-24">
       <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-reveal="left">
           <p className="eyebrow">06 / DUK</p>
