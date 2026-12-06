@@ -18,8 +18,8 @@ export function useImageWarmup() {
     const warm = () => {
       timer = window.setTimeout(() => {
         document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => {
-          // Skip images hidden at this breakpoint (display: none).
-          if (img.offsetParent !== null) img.loading = "eager";
+          // Skip images hidden at this breakpoint (display: none). checkVisibility() needs no layout.
+          if (img.checkVisibility?.() ?? true) img.loading = "eager";
         });
       }, 300);
     };

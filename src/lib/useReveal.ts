@@ -24,7 +24,17 @@ export function useReveal() {
     const check = () => {
       timer = 0;
       const limit = window.innerHeight * 0.92;
+      // Measuring an element inside a `.defer-render` block forces the browser to lay that block out,
+      // so test the page block's own box first and only look inside the ones that have been reached.
+      const reached = new Map<Element, boolean>();
+      const blockReached = (el: Element) => {
+        const block = el.closest("main > div > *") ?? el;
+        let r = reached.get(block);
+        if (r === undefined) reached.set(block, (r = block.getBoundingClientRect().top < window.innerHeight));
+        return r;
+      };
       for (const el of pending) {
+        if (!blockReached(el)) continue;
         if (el.getBoundingClientRect().top < limit) {
           el.classList.add("is-visible");
           pending.delete(el);

@@ -18,7 +18,10 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
       setP(1);
       return;
     }
+    const section = el.closest("section") ?? el;
     const update = () => {
+      // Far below the viewport: skip, so the deferred section isn't laid out early.
+      if (section.getBoundingClientRect().top > window.innerHeight) return setP(0);
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       // 0 when the list top reaches 85% of the viewport, 1 when its bottom reaches 55%.

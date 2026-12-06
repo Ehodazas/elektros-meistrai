@@ -19,7 +19,7 @@ export default function CtaBand({
   query?: string;
 }) {
   return (
-    <section className="py-16 md:py-24">
+    <section className="defer-render py-16 md:py-24">
       <div className="wrap">
         <div className="grid overflow-hidden rounded-md bg-blue text-white md:grid-cols-[1.2fr_1fr]">
           <div className="p-8 sm:p-10 lg:p-14">
