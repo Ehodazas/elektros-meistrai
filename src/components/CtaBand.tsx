@@ -5,7 +5,7 @@ import type { PhotoKey } from "../data/photos.ts";
 
 export default function CtaBand({
   title = "Aprašykite, ką reikia atlikti",
-  text = "Užpildykite trumpą užklausą arba paskambinkite. Suderinsime apžiūros laiką ir po jos pateiksime aiškią sąmatą.",
+  text = "Užpildykite užklausą arba paskambinkite. Suderinsime apžiūros laiką, o po jos pateiksime sąmatą.",
   photo = "switchboardHand",
   photoAlt = "Elektriko ranka prie atidaryto elektros skydo su spalvotais laidais",
   service,

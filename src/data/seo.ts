@@ -23,7 +23,7 @@ export const pages: PageSeo[] = [
     path: "/",
     title: `Elektriko paslaugos namams ir verslui | ${BRAND}`,
     description:
-      "Elektros instaliacija, gedimų šalinimas, elektros skydų ir apšvietimo montavimas. Aiški sąmata, tvarkingas darbas ir dokumentai pridavus objektą.",
+      "Elektros instaliacija, gedimų šalinimas, elektros skydų ir apšvietimo montavimas. Kainą suderiname raštu prieš pradėdami darbus.",
     ogImage: "heroPanel",
     priority: 1,
   },
@@ -31,7 +31,7 @@ export const pages: PageSeo[] = [
     path: "/paslaugos",
     title: `Elektros darbai: visos paslaugos | ${BRAND}`,
     description:
-      "Elektros instaliacijos įrengimas, gedimų diagnostika, elektros skydų montavimas, apšvietimas ir instaliacijos renovacija butuose, namuose ir komercinėse patalpose.",
+      "Elektros instaliacijos įrengimas, gedimų šalinimas, skydų ir apšvietimo montavimas, senų laidų keitimas butuose, namuose ir įmonėse.",
     ogImage: "socketsInstall",
     priority: 0.9,
   },
@@ -39,15 +39,15 @@ export const pages: PageSeo[] = [
     path: "/paslaugos/elektros-instaliacija",
     title: `Elektros instaliacijos įrengimas | ${BRAND}`,
     description:
-      "Nauja elektros instaliacija namuose ir butuose: kabelių trasos, lizdai, jungikliai, grupių paskirstymas. Darbai pagal suderintą planą ir sąmatą.",
+      "Įrengiame elektros instaliaciją namuose ir butuose: tiesiame kabelius, montuojame lizdus, jungiklius ir skydus. Kainą suderiname iš anksto.",
     ogImage: "socketsInstall",
     priority: 0.8,
   },
   {
     path: "/paslaugos/gedimu-diagnostika",
-    title: `Elektros gedimų diagnostika ir šalinimas | ${BRAND}`,
+    title: `Elektros gedimų paieška ir šalinimas | ${BRAND}`,
     description:
-      "Išmušantys automatai, neveikiantys lizdai, kaistantys laidai. Nustatome gedimo priežastį matavimais ir ją pašaliname.",
+      "Išmuša automatą, neveikia lizdai ar kaista laidai? Matuodami randame gedimo vietą ir jį pašaliname.",
     ogImage: "multimeterPanel",
     priority: 0.8,
   },
@@ -55,7 +55,7 @@ export const pages: PageSeo[] = [
     path: "/paslaugos/elektros-skydai",
     title: `Elektros skydų montavimas ir keitimas | ${BRAND}`,
     description:
-      "Elektros skydų surinkimas, montavimas, keitimas ir modernizavimas: automatiniai jungikliai, nuotėkio srovės ir viršįtampių apsauga.",
+      "Surenkame ir montuojame naujus elektros skydus, keičiame senus, įrengiame nuotėkio srovės ir viršįtampių apsaugą.",
     ogImage: "breakerPanel",
     priority: 0.8,
   },
@@ -63,15 +63,15 @@ export const pages: PageSeo[] = [
     path: "/paslaugos/apsvietimo-montavimas",
     title: `Apšvietimo montavimas: vidaus, lauko, LED | ${BRAND}`,
     description:
-      "Vidaus ir lauko apšvietimo montavimas, LED juostos ir šviestuvai, apšvietimo valdymas jutikliais ir išmaniais jungikliais.",
+      "Montuojame vidaus ir lauko šviestuvus, LED juostas, judesio jutiklius ir išmaniuosius jungiklius.",
     ogImage: "ledHall",
     priority: 0.8,
   },
   {
     path: "/paslaugos/instaliacijos-renovacija",
-    title: `Elektros instaliacijos renovacija | ${BRAND}`,
+    title: `Senos elektros instaliacijos keitimas | ${BRAND}`,
     description:
-      "Senos aliumininės ar nusidėvėjusios elektros instaliacijos keitimas, modernizavimas ir elektros saugos gerinimas butuose ir namuose.",
+      "Senus aliumininius laidus butuose ir namuose keičiame variniais, įrengiame įžeminimą ir nuotėkio srovės apsaugą.",
     ogImage: "residentialFuseBox",
     priority: 0.8,
   },
@@ -85,9 +85,9 @@ export const pages: PageSeo[] = [
   },
   {
     path: "/atlikti-darbai",
-    title: `Atlikti darbai – pavyzdiniai projektai | ${BRAND}`,
+    title: `Elektros darbų pavyzdžiai | ${BRAND}`,
     description:
-      "Pavyzdiniai elektros instaliacijos, elektros skydų, apšvietimo ir renovacijos projektai. Filtruokite pagal darbų tipą.",
+      "Elektros instaliacijos, skydų, apšvietimo ir senų laidų keitimo pavyzdžiai su nuotraukomis ir darbų sąrašu.",
     ogImage: "modernPanel",
     priority: 0.7,
   },
@@ -95,7 +95,7 @@ export const pages: PageSeo[] = [
     path: "/apie-mus",
     title: `Apie mus – kaip dirbame | ${BRAND}`,
     description:
-      "Mūsų požiūris į elektros darbus: kokybė, elektros sauga, aiškus bendravimas, darbų planavimas ir dėmesys detalėms.",
+      "Kaip dirbame: pokalbis ir apžiūra, sąmata, suderintas darbų laikas ir instaliacijos schema.",
     ogImage: "cablesHands",
     priority: 0.6,
   },
@@ -103,7 +103,7 @@ export const pages: PageSeo[] = [
     path: "/kontaktai",
     title: `Kontaktai – užsakyti elektriką | ${BRAND}`,
     description:
-      "Aprašykite elektros darbus ir gaukite pasiūlymą. Kontaktai, darbo laikas ir užklausos forma.",
+      "Aprašykite, kokių elektros darbų reikia, ir susisieksime dėl apžiūros bei kainos. Kontaktai ir darbo laikas.",
     ogImage: "socketsPliers",
     priority: 0.7,
   },

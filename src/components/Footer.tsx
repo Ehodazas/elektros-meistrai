@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Logo light />
           <p className="mt-5 max-w-xs text-[0.95rem]">
-            Elektros instaliacija, gedimų diagnostika, elektros skydai ir apšvietimas namams ir verslui.
+            Elektros instaliacija, gedimų šalinimas, skydai ir apšvietimas namams bei verslui.
           </p>
           <CallCta className="btn btn-primary mt-6" />
         </div>

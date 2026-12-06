@@ -13,8 +13,8 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        title="Kokius darbus atliekame"
-        lead="Nuo vieno lizdo iki visos instaliacijos. Orientacines kainas rasite kainų puslapyje, tikslią sumą nurodome sąmatoje po apžiūros."
+        title="Elektros darbai, kuriuos atliekame"
+        lead="Galime pakeisti vieną lizdą arba įrengti viso namo instaliaciją. Orientacinės kainos surašytos kainų puslapyje, o tikslią sumą nurodome sąmatoje."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Paslaugos" }]}
       >
         <nav aria-label="Paslaugų sąrašas" className="mt-10">
@@ -67,11 +67,6 @@ export default function Services() {
                     </ul>
                   </div>
                 </div>
-
-                <p className="mt-7 text-[0.95rem]">
-                  <strong className="text-navy">Nauda jums: </strong>
-                  <span className="text-muted">{s.benefits.map((b) => b.title.toLowerCase()).join(", ")}.</span>
-                </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <CallCta service={s.formValue} />

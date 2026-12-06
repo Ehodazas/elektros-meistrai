@@ -79,7 +79,7 @@ export default function Privacy() {
             <h2>7. Slapukai</h2>
             <p>
               Ši svetainė nenaudoja slapukų ir lankytojų stebėjimo įrankių (pvz., analitikos ar reklamos), todėl slapukų sutikimo
-              juosta nerodoma. Šriftai įkeliami iš pačios svetainės. Jei ateityje bus įdiegta analitika ar kiti neprivalomi slapukai,
+              juosta nerodoma. Jei ateityje bus įdiegta analitika ar kiti neprivalomi slapukai,
               ši politika bus atnaujinta ir prieš juos įrašant bus prašoma jūsų sutikimo.
             </p>
             <p>

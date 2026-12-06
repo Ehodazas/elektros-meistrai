@@ -14,7 +14,7 @@ export const categoryLabels: Record<ProjectCategory, string> = {
   instaliacija: "Elektros instaliacija",
   skydai: "Elektros skydai",
   apsvietimas: "Apšvietimas",
-  renovacija: "Renovacija",
+  renovacija: "Senos instaliacijos keitimas",
 };
 
 export type Project = {
@@ -33,14 +33,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "moderniu-namu-instaliacija",
-    title: "Elektros instaliacija moderniame name",
+    title: "Naujo namo elektros instaliacija",
     category: "instaliacija",
     objectType: "Individualus namas",
-    summary: "Visa naujo namo elektros instaliacija nuo kabelių trasų iki galutinio pajungimo.",
-    objective: "Suplanuoti visą naujo namo instaliaciją su rezervu būsimiems vartotojams.",
+    summary: "Visi naujo namo elektros darbai: kabeliai, lizdai, jungikliai ir skydas.",
+    objective: "Įrengti viso namo instaliaciją ir palikti vietos elektromobilio įkrovimui.",
     details:
-      "Pavyzdinis projektas parodo, kaip planuojama naujo namo instaliacija: kartu su užsakovu sudaromas lizdų ir jungiklių planas, numatomos atskiros grupės virtuvei, šildymui ir lauko vartotojams, paliekamas rezervas elektromobilio įkrovimui.",
-    scope: ["Lizdų ir jungiklių planas", "Kabelių trasos sienose ir lubose", "Atskiros grupės galingiems prietaisams", "Instaliacijos schema"],
+      "Lizdų ir jungiklių vietos suderinamos su užsakovu. Virtuvei, šildymui ir lauko prietaisams įrengiamos atskiros grupės, skyde paliekama vietos elektromobilio įkrovimo stotelei.",
+    scope: ["Lizdų ir jungiklių planas", "Kabeliai sienose ir lubose", "Atskiros grupės galingiems prietaisams", "Instaliacijos schema"],
     images: [
       { key: "drillOutlet", alt: "Meistras gręžia angą elektros lizdui buto sienoje" },
       { key: "socketWindow", alt: "Naujai montuojamas elektros lizdas šviesioje patalpoje prie lango" },
@@ -48,17 +48,17 @@ export const projects: Project[] = [
   },
   {
     id: "buto-instaliacijos-renovacija",
-    title: "Buto elektros instaliacijos renovacija",
+    title: "Seno buto laidų keitimas",
     category: "renovacija",
     objectType: "Butas",
-    summary: "Senos aliumininės instaliacijos pakeitimas varine kartu su buto remontu.",
-    objective: "Pakeisti pasenusią aliumininę instaliaciją saugia varine, suderinus darbus su remontu.",
+    summary: "Aliumininiai laidai pakeičiami variniais buto remonto metu.",
+    objective: "Pakeisti senus aliumininius laidus variniais, kol vyksta buto remontas.",
     details:
-      "Pavyzdyje aprašoma tipinė senos statybos buto renovacija: išardoma sena instaliacija, įrengiamos naujos kabelių trasos, įžeminimas ir nuotėkio srovės apsauga, lizdai perkeliami pagal naują baldų išdėstymą.",
-    scope: ["Senos instaliacijos demontavimas", "Naujos varinės linijos", "Įžeminimas ir apsauga", "Lizdų perkėlimas pagal naują planą"],
+      "Sena instaliacija išardoma, nutiesiami nauji kabeliai, įrengiamas įžeminimas ir nuotėkio srovės apsauga. Lizdai perkeliami ten, kur jų reikės pagal naują baldų planą.",
+    scope: ["Senų laidų išardymas", "Nauji variniai laidai", "Įžeminimas ir apsauga", "Lizdų perkėlimas pagal naują planą"],
     images: [
-      { key: "renovationSite", alt: "Elektrikas tiesia laidus renovuojamoje patalpoje" },
-      { key: "openSocket", alt: "Atidaryta lizdo dėžutė su laidais renovacijos metu" },
+      { key: "renovationSite", alt: "Elektrikas tiesia laidus remontuojamoje patalpoje" },
+      { key: "openSocket", alt: "Atidaryta lizdo dėžutė su laidais remonto metu" },
     ],
   },
   {
@@ -67,10 +67,10 @@ export const projects: Project[] = [
     category: "skydai",
     objectType: "Individualus namas",
     summary: "Naujas skydas su aiškiai pažymėtomis grupėmis ir viršįtampių apsauga.",
-    objective: "Įrengti skydą su aiškiu grupių žymėjimu ir šiuolaikine apsauga.",
+    objective: "Įrengti naują skydą ir pažymėti, ką išjungia kiekvienas automatas.",
     details:
-      "Pavyzdinis skydo projektas: parenkami apsaugos aparatai pagal apkrovas, įrengiama nuotėkio srovės ir viršįtampių apsauga, kiekviena grupė pažymima, o skyde paliekama vietos būsimiems vartotojams.",
-    scope: ["Apsaugos aparatų parinkimas", "Nuotėkio srovės apsauga", "Viršįtampių apsauga", "Grupių žymėjimas ir schema"],
+      "Automatai parenkami pagal laidus ir prietaisų galią, įrengiama nuotėkio srovės ir viršįtampių apsauga. Kiekviena grupė pažymima, skyde paliekama laisvos vietos.",
+    scope: ["Automatų parinkimas", "Nuotėkio srovės apsauga", "Viršįtampių apsauga", "Grupių žymėjimas ir schema"],
     images: [
       { key: "modernPanel", alt: "Šiuolaikinis elektros skydas su automatiniais jungikliais" },
       { key: "switchbox", alt: "Atidarytas elektros skydas su sujungtais laidais ant baltos sienos" },
@@ -82,10 +82,10 @@ export const projects: Project[] = [
     category: "instaliacija",
     objectType: "Butas",
     summary: "Atskiros linijos buitinei technikai ir darbastalio apšvietimas.",
-    objective: "Užtikrinti atskiras linijas galingai buitinei technikai ir funkcionalų apšvietimą.",
+    objective: "Nutiesti atskiras linijas kaitlentei ir orkaitei, apšviesti darbastalį.",
     details:
-      "Pavyzdyje parodoma, kaip virtuvėje suplanuojamos atskiros linijos kaitlentei, orkaitei ir indaplovei, lizdai darbastalio zonoje bei pakabinamų šviestuvų prijungimas.",
-    scope: ["Atskiros linijos buitinei technikai", "Lizdai darbastalio zonoje", "Pakabinami šviestuvai", "Apšvietimas po spintelėmis"],
+      "Kaitlentei, orkaitei ir indaplovei nutiesiamos atskiros linijos, virš darbastalio įrengiami lizdai, prijungiami pakabinami šviestuvai ir juosta po spintelėmis.",
+    scope: ["Atskiros linijos buitinei technikai", "Lizdai virš darbastalio", "Pakabinami šviestuvai", "Apšvietimas po spintelėmis"],
     images: [
       { key: "kitchenEvening", alt: "Virtuvė su apšviestu darbastaliu ir šviestuvais virš jo" },
       { key: "kitchenPendant", alt: "Stiklinis pakabinamas šviestuvas virtuvėje" },
@@ -96,11 +96,11 @@ export const projects: Project[] = [
     title: "Biuro elektros instaliacija",
     category: "instaliacija",
     objectType: "Komercinės patalpos",
-    summary: "Darbo vietų elektra ir bendras apšvietimas atviroje biuro erdvėje.",
-    objective: "Paruošti darbo vietų elektrą ir apšvietimą atviroje erdvėje be ilgų prastovų.",
+    summary: "Darbo vietų lizdai ir bendras atviro biuro apšvietimas.",
+    objective: "Įrengti darbo vietų lizdus ir apšvietimą atvirame biure.",
     details:
-      "Pavyzdinis komercinių patalpų projektas: darbo vietų lizdų grupės, atskiros linijos serverinei ar virtuvėlei, bendrasis apšvietimas ir darbų grafikas, suderintas su nuomininko poreikiais.",
-    scope: ["Darbo vietų lizdų grupės", "Atskiros linijos įrangai", "Bendrasis apšvietimas", "Darbai pagal suderintą grafiką"],
+      "Darbo vietoms įrengiami lizdai, serverinei ir virtuvėlei nutiesiamos atskiros linijos, sumontuojamas bendrasis apšvietimas. Darbų laikas suderinamas su nuomininku.",
+    scope: ["Darbo vietų lizdai", "Atskiros linijos įrangai", "Bendrasis apšvietimas", "Su nuomininku suderintas darbų laikas"],
     images: [
       { key: "officeLamps", alt: "Šiuolaikinis biuras su darbo stalais ir lubiniais šviestuvais" },
       { key: "officeCeiling", alt: "Minimalistiniai šviestuvai komercinės patalpos lubose" },
@@ -111,10 +111,10 @@ export const projects: Project[] = [
     title: "Lauko apšvietimo įrengimas",
     category: "apsvietimas",
     objectType: "Individualus namas",
-    summary: "Fasado, įėjimo ir kiemo apšvietimas su automatiniu valdymu.",
-    objective: "Apšviesti fasadą, įėjimą ir takus su automatiniu valdymu.",
+    summary: "Fasado, įėjimo ir kiemo šviestuvai, įsijungiantys sutemus.",
+    objective: "Apšviesti fasadą, įėjimą ir takus, kad šviesa įsijungtų sutemus.",
     details:
-      "Pavyzdyje aprašomas namo lauko apšvietimas: fasado ir įėjimo šviestuvai, takų apšvietimas, lauko lizdai terasoje ir valdymas prieblandos jutikliu bei laikmačiu.",
+      "Sumontuojami fasado, įėjimo ir takų šviestuvai, terasoje įrengiami lauko lizdai. Šviesą įjungia prieblandos jutiklis, o išjungia laikmatis.",
     scope: ["Fasado ir įėjimo šviestuvai", "Takų apšvietimas", "Lauko lizdai", "Prieblandos jutiklis ir laikmatis"],
     images: [
       { key: "houseDusk", alt: "Šiuolaikinis namas tarp pušų su apšviestu įėjimu prieblandoje" },
@@ -123,14 +123,14 @@ export const projects: Project[] = [
   },
   {
     id: "led-apsvietimo-projektas",
-    title: "LED apšvietimo projektas",
+    title: "LED juostos koridoriuje ir drabužinėje",
     category: "apsvietimas",
     objectType: "Butas",
-    summary: "Įleidžiamos LED linijos koridoriuje ir drabužinėje.",
-    objective: "Integruoti LED apšvietimą į lubas ir lentynas taip, kad maitinimo šaltiniai būtų pasiekiami.",
+    summary: "Lubose ir lentynose įrengtos LED juostos.",
+    objective: "Įrengti LED juostas lubose ir lentynose, o maitinimo šaltinius palikti lengvai pasiekiamus.",
     details:
-      "Pavyzdinis LED apšvietimo projektas: įleidžiamos šviesos linijos lubose, LED juostos lentynose, maitinimo šaltinių vietų planavimas ir valdymas judesio jutikliais.",
-    scope: ["Įleidžiamos LED linijos", "LED juostos lentynose", "Maitinimo šaltinių išdėstymas", "Judesio jutikliai"],
+      "Koridoriaus lubose įrengiamos įleidžiamos LED juostos, drabužinėje apšviečiamos lentynos. Šviesą įjungia judesio jutikliai, o maitinimo šaltinius galima pakeisti neardant lubų.",
+    scope: ["Įleidžiamos LED juostos", "LED juostos lentynose", "Pasiekiami maitinimo šaltiniai", "Judesio jutikliai"],
     images: [
       { key: "closetLed", alt: "Drabužinė su LED apšvietimu lentynose" },
       { key: "ledHallWhite", alt: "Baltas koridorius su LED šviesos linijomis lubose" },
@@ -138,14 +138,14 @@ export const projects: Project[] = [
   },
   {
     id: "elektros-sistemos-modernizavimas",
-    title: "Elektros sistemos modernizavimas",
-    category: "renovacija",
+    title: "Skydo keitimas veikiančioje įmonėje",
+    category: "skydai",
     objectType: "Komercinės patalpos",
-    summary: "Seno skydo ir apsaugos aparatų pakeitimas be ilgų prastovų.",
-    objective: "Atnaujinti seną skydą ir apsaugą veikiančiose patalpose, išlaikant jų darbą.",
+    summary: "Senas skydas pakeičiamas ne darbo valandomis.",
+    objective: "Pakeisti seną skydą taip, kad įmonei nereikėtų stabdyti darbo.",
     details:
-      "Pavyzdyje parodoma, kaip modernizuojama veikiančių patalpų elektros sistema: esamos būklės įvertinimas, darbų etapai ne darbo valandomis, naujas skydas ir apsaugos aparatai, atnaujinta schema.",
-    scope: ["Esamos būklės įvertinimas", "Darbai etapais", "Naujas skydas ir apsauga", "Atnaujinta schema"],
+      "Apžiūrima esama instaliacija, darbai suskirstomi etapais ir atliekami ne darbo valandomis. Sumontuojamas naujas skydas su automatais, parengiama nauja schema.",
+    scope: ["Esamos instaliacijos apžiūra", "Darbai ne darbo valandomis", "Naujas skydas su automatais", "Nauja skydo schema"],
     images: [
       { key: "breakerGloves", alt: "Elektrikas su apsauginėmis pirštinėmis dirba prie automatinių jungiklių" },
       { key: "breakersCloseup", alt: "Automatiniai jungikliai elektros skyde iš arti" },

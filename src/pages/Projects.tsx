@@ -37,8 +37,8 @@ export default function Projects() {
   return (
     <>
       <PageHeader
-        title="Projektų pavyzdžiai"
-        lead="Elektros instaliacijos, skydų, apšvietimo ir renovacijos darbų pavyzdžiai. Paspauskite projektą, kad pamatytumėte daugiau."
+        title="Darbų pavyzdžiai"
+        lead="Paspauskite nuotrauką ir pamatysite, kokie darbai tokiu atveju atliekami."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Atlikti darbai" }]}
       />
 
@@ -48,8 +48,8 @@ export default function Projects() {
             <div className="mb-8 flex gap-3 rounded-sm border border-line bg-white p-4 text-sm text-muted">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />
               <p>
-                <strong className="text-navy">Demonstracinis turinys.</strong> Šie projektai sukurti tik kaip pavyzdžiai, o nuotraukos
-                paimtos iš nuotraukų banko Pexels. Tai nėra realūs {company.name} atlikti darbai.
+                <strong className="text-navy">Demonstracinis turinys.</strong> Tai pavyzdžiai, o ne tikri {company.name} atlikti darbai.
+                Nuotraukos paimtos iš nuotraukų banko „Pexels“.
               </p>
             </div>
           )}
@@ -110,7 +110,7 @@ export default function Projects() {
 
       <ProjectDialog project={open} onClose={() => update("projektas", null)} />
 
-      <CtaBand title="Turite panašų projektą?" photo="cablesHands" photoAlt="Elektriko rankos rūšiuoja ir karpo spalvotus laidus" />
+      <CtaBand title="Reikia panašių darbų?" photo="cablesHands" photoAlt="Elektriko rankos rūšiuoja ir karpo spalvotus laidus" />
     </>
   );
 }
@@ -155,7 +155,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
               <dd className="border-b border-line pt-1 pb-4 font-semibold text-navy md:pt-4">{categoryLabels[project.category]} · {project.objectType}</dd>
               <dt className="pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted md:border-b md:border-line md:pb-4">Tikslas</dt>
               <dd className="border-b border-line pt-1 pb-4 text-ink md:pt-4">{project.objective}</dd>
-              <dt className="pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted md:border-b md:border-line md:pb-4">Sprendimas</dt>
+              <dt className="pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted md:border-b md:border-line md:pb-4">Kas atliekama</dt>
               <dd className="border-b border-line pt-1 pb-4 text-muted md:pt-4">{project.details}</dd>
               <dt className="pt-4 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-muted md:border-b md:border-line md:pb-4">Darbų apimtis</dt>
               <dd className="border-b border-line pt-1 pb-4 md:pt-4">
@@ -170,7 +170,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             </dl>
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {company.demoMode && (
-                <p className="text-sm text-muted italic">Pavyzdinis projektas – iliustruoja darbų tipą, o ne realų objektą.</p>
+                <p className="text-sm text-muted italic">Tai pavyzdys, o ne tikras objektas.</p>
               )}
               <CallCta className="btn btn-primary shrink-0" />
             </div>

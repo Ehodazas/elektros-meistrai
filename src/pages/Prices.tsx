@@ -12,7 +12,7 @@ export default function Prices() {
     <>
       <PageHeader
         title="Kiek kainuoja elektros darbai"
-        lead="Orientaciniai įkainiai dažniausiems darbams ir tai, kas lemia galutinę kainą. Tikslią sumą nurodome raštiškoje sąmatoje po apžiūros."
+        lead="Čia surašytos dažniausių darbų orientacinės kainos. Tikslią sumą nurodome sąmatoje, kurią pateikiame raštu po apžiūros."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Kainos" }]}
       >
         <nav aria-label="Kainų grupės" className="mt-10">
@@ -91,7 +91,7 @@ export default function Prices() {
             <div className="mt-8 rounded-md bg-navy p-6 text-white">
               <p className="font-display text-xl font-bold text-white">Kaip gauti tikslią kainą</p>
               <ul className="mt-3 space-y-2 text-[0.95rem] text-white/80">
-                {["Aprašote darbus ar atsiunčiate nuotraukų", "Smulkius darbus įvertiname iš karto", "Didesniems – apžiūra ir raštiška sąmata", "Kaina nesikeičia be jūsų sutikimo"].map((t) => (
+                {["Aprašote darbus ar atsiunčiate nuotraukų", "Smulkių darbų kainą pasakome iš karto", "Dėl didesnių atvykstame ir parengiame sąmatą", "Be jūsų sutikimo kaina nesikeičia"].map((t) => (
                   <li key={t} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-amber" aria-hidden="true" />{t}</li>
                 ))}
               </ul>
@@ -113,7 +113,7 @@ export default function Prices() {
         </div>
       </section>
 
-      <CtaBand title="Nežinote, kuri eilutė jums tinka?" text="Aprašykite situaciją – pasakysime, kokių darbų reikia ir kiek tai gali kainuoti." />
+      <CtaBand title="Neradote savo darbo?" text="Aprašykite, ką reikia padaryti, ir pasakysime, kiek tai galėtų kainuoti." />
     </>
   );
 }

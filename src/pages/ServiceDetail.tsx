@@ -64,7 +64,7 @@ export default function ServiceDetail() {
       <section className="bg-navy py-16 text-white md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <h2 className="text-3xl font-extrabold text-white">Kada kreipiasi klientai</h2>
+            <h2 className="text-3xl font-extrabold text-white">Kada į mus kreiptis</h2>
             <ul className="mt-8 space-y-4">
               {s.applications.map((a) => (
                 <li key={a} className="border-l-2 border-amber pl-4 text-white/85">{a}</li>
@@ -110,7 +110,7 @@ export default function ServiceDetail() {
       </section>
 
       <CtaBand
-        title={`Reikia paslaugos „${s.short}“?`}
+        title="Reikia šių darbų?"
         service={s.formValue}
         photo={s.secondaryImage}
         photoAlt={s.secondaryAlt}

@@ -25,9 +25,9 @@ const circuit = (slug: string, label: string, text: string, price: string): Circ
 
 /** The three most common reasons to call; every other service is on /paslaugos. */
 const circuits: Circuit[] = [
-  circuit("elektros-instaliacija", "Instaliacija", "Nauja instaliacija namui, butui ar patalpoms: nuo plano iki veikiančių lizdų.", "Atskira linija kaitlentei ar orkaitei"),
+  circuit("elektros-instaliacija", "Instaliacija", "Nutiesiame laidus, sumontuojame lizdus, jungiklius ir skydą.", "Atskira linija kaitlentei ar orkaitei"),
   circuit("gedimu-diagnostika", "Gedimai", "Randame, kodėl dingsta elektra ar išmuša automatą, ir sutvarkome.", "Atvykimas ir gedimo paieška"),
-  circuit("elektros-skydai", "Skydai", "Surenkame naują skydą arba pakeičiame seną, kiekvieną grupę pažymime.", "Buto skydo keitimas (iki 12 grupių)"),
+  circuit("elektros-skydai", "Skydai", "Surenkame naują skydą arba pakeičiame seną ir pažymime automatus.", "Buto skydo keitimas (iki 12 grupių)"),
 ];
 
 const priceRows = priceGroups.flatMap((g) => g.rows);

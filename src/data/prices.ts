@@ -23,10 +23,10 @@ export const priceGroups: PriceGroup[] = [
   },
   {
     id: "gedimai",
-    title: "Gedimų diagnostika ir šalinimas",
+    title: "Gedimų paieška ir šalinimas",
     rows: [
       { work: "Atvykimas ir gedimo paieška", unit: "iškvietimas", range: "40–80 €", service: "Gedimų šalinimas" },
-      { work: "Tolesni darbai šalinant gedimą", unit: "val.", range: "30–45 €", service: "Gedimų šalinimas" },
+      { work: "Gedimo šalinimo darbai", unit: "val.", range: "30–45 €", service: "Gedimų šalinimas" },
       { work: "Izoliacijos varžos ir įžeminimo matavimai su protokolu", unit: "objektas", range: "80–200 €", service: "Gedimų šalinimas" },
     ],
   },
@@ -54,15 +54,15 @@ export const priceGroups: PriceGroup[] = [
     title: "Kiti darbai",
     rows: [
       { work: "Elektromobilio įkrovimo stotelės įrengimas", unit: "vnt.", range: "250–600 €", service: "Kita" },
-      { work: "Buitinės technikos pajungimas", unit: "vnt.", range: "20–50 €", service: "Kita" },
+      { work: "Buitinės technikos prijungimas", unit: "vnt.", range: "20–50 €", service: "Kita" },
     ],
   },
 ];
 
 /** Kas lemia galutinę kainą – rodoma kaip principai. */
 export const priceFactors: { title: string; text: string }[] = [
-  { title: "Darbų apimtis", text: "Taškų, linijų ar šviestuvų skaičius ir tai, ar keičiama visa instaliacija, ar tik jos dalis." },
-  { title: "Sienos ir lubos", text: "Gipskartonis, mūras ar betonas – nuo to priklauso, kiek laiko užtrunka kanalų išpjovimas." },
-  { title: "Medžiagos", text: "Kabeliai, automatai ir šviestuvai į darbo kainą neįeina. Juos įrašome į sąmatą atskira eilute." },
-  { title: "Vieta ir laikas", text: "Atstumas iki objekto ir tai, ar darbai vyksta darbo valandomis." },
+  { title: "Darbų kiekis", text: "Kiek reikia lizdų, jungiklių ir šviestuvų, ar keičiami visi laidai, ar tik jų dalis." },
+  { title: "Sienos ir lubos", text: "Betone griovelius laidams išpjauti užtrunka ilgiau nei mūre ar gipskartonyje." },
+  { title: "Medžiagos", text: "Kabeliai, automatai ir šviestuvai į darbo kainą neįeina. Sąmatoje juos nurodome atskirai." },
+  { title: "Vieta ir laikas", text: "Kaip toli reikia važiuoti ir ar darbus galima atlikti darbo valandomis." },
 ];

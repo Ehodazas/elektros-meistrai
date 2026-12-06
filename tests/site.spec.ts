@@ -105,7 +105,7 @@ test("@cta first screen: one call button, area, hours, breakers and the price of
   }
   // The whole hero, down to its last link, fits a phone screen with the browser bars showing.
   if (isPhone(page)) {
-    const last = (await hero.getByRole("link", { name: "Apšvietimas, renovacija" }).boundingBox())!;
+    const last = (await hero.getByRole("link", { name: "Apšvietimas, laidų keitimas" }).boundingBox())!;
     expect(last.y + last.height, "hero bottom").toBeLessThanOrEqual(640);
   }
   expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -173,7 +173,7 @@ test("@form inquiry form validation and demo mode", async ({ page }) => {
   await form.locator('[name="vardas"]').fill("Jonas");
   await form.locator('[name="telefonas"]').fill("123");
   await form.locator('[name="telefonas"]').blur();
-  await expect(form.getByText(/Neteisingas numeris/)).toBeVisible();
+  await expect(form.getByText(/Patikrinkite numerį/)).toBeVisible();
 
   await form.locator('[name="telefonas"]').fill("+370 612 34567");
   await form.locator('[name="miestas"]').fill("Vilnius");
@@ -196,7 +196,7 @@ test("@assistant problem choice pre-fills the inquiry form", async ({ page }) =>
   await expect(box.locator('a[href="tel:112"]')).toHaveCount(2); // left column + assistant
   await box.getByRole("button", { name: "Aprašyti užklausą" }).click();
   await box.getByText("Namas", { exact: true }).click();
-  await box.getByLabel("Miestas / rajonas").fill("Trakai");
+  await box.getByLabel("Miestas ar rajonas").fill("Trakai");
   await box.getByLabel("Trumpas aprašymas").fill("Virtuvėje kaista lizdas prie kaitlentės.");
   await box.getByRole("button", { name: "Pereiti į užklausos formą" }).click();
   await expect(page).toHaveURL(/kontaktai\?.*problema=lizdas/);
@@ -234,7 +234,7 @@ test("@board breakers switch the information strip without moving the page", asy
   // Keyboard: arrows move and switch.
   await page.keyboard.press("ArrowLeft");
   await expect(board.getByRole("tab", { name: "Gedimai" })).toBeFocused();
-  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Elektros gedimų diagnostika");
+  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Elektros gedimų šalinimas");
   await page.getByRole("tabpanel").getByRole("link", { name: "Plačiau apie paslaugą" }).click();
   await expect(page).toHaveURL(/paslaugos\/gedimu-diagnostika/);
 });

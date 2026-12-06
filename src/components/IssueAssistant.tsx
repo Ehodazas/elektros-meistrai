@@ -85,7 +85,7 @@ export default function IssueAssistant() {
               </div>
             </fieldset>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <Link to="/kontaktai#uzklausa" className={backCls}>Praleisti ir rašyti tiesiogiai</Link>
+              <Link to="/kontaktai#uzklausa" className={backCls}>Iš karto pildyti užklausą</Link>
               <button type="submit" disabled={!issue} className="btn btn-primary disabled:cursor-not-allowed disabled:bg-rail">Toliau</button>
             </div>
           </form>
@@ -112,7 +112,7 @@ export default function IssueAssistant() {
               ))}
             </ul>
             <p className="mt-5 border-t border-rail pt-3 text-sm text-muted">
-              Tai ne gedimo diagnozė – patarimai skirti saugiai sulaukti elektriko. Elektros darbus turi atlikti kvalifikuotas specialistas.
+              Šie patarimai skirti saugiai sulaukti elektriko. Gedimo priežastį jis nustatys atvykęs, patys nieko netaisykite.
             </p>
 
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -132,7 +132,7 @@ export default function IssueAssistant() {
             <p className="mt-2 text-muted">Visi laukai neprivalomi. Atsakymus perkelsime į užklausos formą, ten juos dar galėsite pakeisti.</p>
 
             <fieldset className="mt-5">
-              <legend className="font-semibold text-navy">Objekto tipas</legend>
+              <legend className="font-semibold text-navy">Kur reikia darbų?</legend>
               <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {formObjectOptions.map((o) => (
                   <label key={o}
@@ -147,7 +147,7 @@ export default function IssueAssistant() {
             </fieldset>
 
             <div className="mt-4">
-              <label htmlFor={`${uid}-city`} className="font-semibold text-navy">Miestas / rajonas</label>
+              <label htmlFor={`${uid}-city`} className="font-semibold text-navy">Miestas ar rajonas</label>
               <input id={`${uid}-city`} value={miestas} onChange={(e) => setMiestas(e.target.value)} autoComplete="address-level2" className={fieldCls} />
             </div>
             <div className="mt-4">

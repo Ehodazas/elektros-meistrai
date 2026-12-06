@@ -9,15 +9,15 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        title="Užsakykite elektros darbus"
-        lead="Aprašykite, ką reikia atlikti, arba paskambinkite. Suderinsime apžiūros laiką ir po jos pateiksime sąmatą."
+        title="Iškvieskite elektriką"
+        lead="Užpildykite užklausą arba paskambinkite. Suderinsime apžiūros laiką, o po jos pateiksime sąmatą."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Kontaktai" }]}
       />
 
       <section className="py-12 md:py-20">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <aside aria-labelledby="contact-info-h" className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="contact-info-h" className="text-3xl font-extrabold">Kontaktinė informacija</h2>
+            <h2 id="contact-info-h" className="text-3xl font-extrabold">Kontaktai ir darbo laikas</h2>
             <dl className="mt-6 divide-y divide-line border-y border-line">
               <div className="flex gap-4 py-5">
                 <dt className="sr-only">Telefonas</dt>
@@ -25,7 +25,7 @@ export default function Contact() {
                 <dd>
                   <p className="text-sm text-muted">Telefonas</p>
                   <PhoneLink showIcon={false} className="inline-flex items-center gap-2 font-display text-2xl font-bold text-navy hover:text-blue" />
-                  {!hasPhone && <p className="mt-1 text-sm text-muted">Numeris bus nurodytas, kai bus sukonfigūruotas.</p>}
+                  {!hasPhone && <p className="mt-1 text-sm text-muted">Svetainė demonstracinė, todėl tikro numerio nėra.</p>}
                 </dd>
               </div>
               <div className="flex gap-4 py-5">
@@ -77,19 +77,19 @@ export default function Contact() {
             </dl>
 
             <div className="mt-8 rounded-md bg-navy p-6 text-white">
-              <h3 className="text-xl font-bold text-white">Ką verta nurodyti užklausoje?</h3>
+              <h3 className="text-xl font-bold text-white">Ką parašyti užklausoje</h3>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.95rem] text-white/75 marker:text-amber">
-                <li>Objekto tipą ir apytikslį plotą</li>
-                <li>Kokius darbus reikia atlikti</li>
+                <li>Ar tai butas, namas, ar įmonės patalpos, koks plotas</li>
+                <li>Ką reikia įrengti ar sutaisyti</li>
                 <li>Ar vyksta remontas, kokios sienos</li>
-                <li>Pageidaujamą darbų laiką</li>
+                <li>Kada norėtumėte pradėti</li>
               </ul>
             </div>
           </aside>
 
           <div id="uzklausa" className="scroll-mt-28 rounded-md border border-line bg-white p-5 sm:p-8 lg:p-10">
             <h2 className="text-3xl font-extrabold sm:text-3xl">Užklausos forma</h2>
-            <p className="mt-2 mb-7 text-muted">Užpildykite formą ir susisieksime dėl darbų bei apžiūros laiko.</p>
+            <p className="mt-2 mb-7 text-muted">Gavę užklausą su jumis susisieksime.</p>
             <InquiryForm />
             <SafetyNote className="mt-10" />
           </div>

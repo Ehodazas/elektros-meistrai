@@ -14,10 +14,10 @@ import { emergency, safetyRule } from "../data/safety.ts";
 import { projects } from "../data/projects.ts";
 
 const steps = [
-  { title: "Aprašote darbus", text: "Telefonu arba užklausos formoje. Nuotraukos padeda greičiau įvertinti situaciją." },
+  { title: "Aprašote darbus", text: "Paskambinate arba užpildote užklausą." },
   { title: "Apžiūrime objektą", text: "Atvykstame suderintu laiku. Smulkiems darbams apžiūros dažnai nereikia." },
-  { title: "Gaunate sąmatą", text: "Joje matote kiekvieną darbą ir medžiagas atskirai. Pradedame tik jums sutikus." },
-  { title: "Atliekame ir parodome", text: "Patikriname instaliaciją, paaiškiname, kas padaryta, ir perduodame schemą." },
+  { title: "Gaunate sąmatą", text: "Darbai ir medžiagos joje surašyti atskirai. Pradedame tik jums sutikus." },
+  { title: "Atliekame ir parodome", text: "Patikriname, ar viskas veikia, parodome, ką padarėme, ir atiduodame schemą." },
 ];
 
 const linkCls = "inline-flex min-h-11 items-center font-bold text-navy underline decoration-amber decoration-2 underline-offset-4 hover:decoration-navy";
@@ -56,7 +56,7 @@ export default function Home() {
           </div>
           <div className="rise rise-3 mt-3 sm:mt-6 lg:mt-9">
             <BreakerBoard />
-            <Link to="/paslaugos" className={`sm:mt-3 ${linkCls}`}>Apšvietimas, renovacija ir kiti darbai</Link>
+            <Link to="/paslaugos" className={`sm:mt-3 ${linkCls}`}>Apšvietimas, laidų keitimas ir kiti darbai</Link>
           </div>
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function Home() {
           <div className="flex flex-col">
             <h2 id="urgent-h" className="text-5xl font-extrabold sm:text-6xl">Kibirkščiuoja, kaista ar dingo elektra?</h2>
             <p className="mt-5 text-lg text-ink">
-              {safetyRule} Išmušusio automato nelaikykite jėga.
+              {safetyRule} Jei automatą išmuša, nebandykite jo laikyti įjungto.
             </p>
             <Link to="/paslaugos/gedimu-diagnostika" className={`mt-4 self-start ${linkCls}`}>Kaip ieškome gedimų</Link>
             {/* Desktop: stands at the foot of the column, level with the assistant's lower edge */}
@@ -120,7 +120,7 @@ export default function Home() {
           <div className="px-4 py-12 sm:px-6 lg:max-w-[38rem] lg:py-20 lg:pr-8 lg:pl-16">
             <h2 className="text-5xl font-extrabold text-white sm:text-6xl">Darbų pavyzdžiai</h2>
             {company.demoMode && (
-              <p className="mt-4 text-white/75">Demonstracinis turinys: projektai ir nuotraukos iliustruoja darbų tipus, tai nėra realūs įmonės objektai.</p>
+              <p className="mt-4 text-white/75">Svetainė demonstracinė: tai pavyzdžiai, o ne tikri įmonės atlikti darbai.</p>
             )}
             <ul className="mt-7 border-t border-white/25">
               {others.map((p) => (
@@ -145,7 +145,7 @@ export default function Home() {
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_28rem] lg:items-center lg:gap-20">
           <div>
             <h2 className="text-5xl font-extrabold sm:text-7xl">Reikia elektriko?</h2>
-            <p className="mt-4 max-w-lg text-lg text-navy">Palikite numerį ir perskambinsime, arba iš karto aprašykite darbus užklausoje.</p>
+            <p className="mt-4 max-w-lg text-lg text-navy">Palikite numerį ir perskambinsime. Jei patogiau raštu, užpildykite užklausą.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <CallCta className="btn btn-outline text-navy" />
               {/* Phones already have the number in the sticky bar */}

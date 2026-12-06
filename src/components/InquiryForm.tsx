@@ -110,8 +110,7 @@ export default function InquiryForm() {
         <div className="mb-6 flex gap-3 rounded-sm border border-amber/60 bg-amber/15 p-4 text-sm text-ink">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-dark" aria-hidden="true" />
           <p>
-            <strong>Demonstracinis režimas.</strong> Forma tikrina įvestus duomenis, tačiau jų niekur nesiunčia –
-            siuntimo paslauga dar neprijungta.
+            <strong>Demonstracinis režimas.</strong> Forma patikrina, ar viskas užpildyta, bet duomenų niekur nesiunčia.
           </p>
         </div>
       )}
@@ -123,14 +122,13 @@ export default function InquiryForm() {
           </Notice>
         )}
         {status === "demo" && (
-          <Notice tone="info" title="Duomenys užpildyti teisingai">
-            Kadangi forma veikia demonstraciniu režimu, užklausa <strong>nebuvo išsiųsta</strong>. Realioje svetainėje ji
-            būtų perduota įmonei.
+          <Notice tone="info" title="Forma užpildyta teisingai">
+            Svetainė demonstracinė, todėl užklausa <strong>nebuvo išsiųsta</strong>. Tikroje svetainėje ją gautų įmonė.
           </Notice>
         )}
         {status === "error" && (
           <Notice tone="error" title="Nepavyko išsiųsti užklausos">
-            Patikrinkite interneto ryšį ir bandykite dar kartą. Jei nepavyksta, susisiekite telefonu:{" "}
+            Patikrinkite interneto ryšį ir bandykite dar kartą. Jei vis tiek nepavyksta, skambinkite:{" "}
             <PhoneLink className="inline-flex items-center gap-1 font-semibold underline" showIcon={false} />
           </Notice>
         )}
@@ -166,12 +164,12 @@ export default function InquiryForm() {
             onChange={(e) => set("elPastas", e.target.value)} className={inputCls("elPastas")} />
         </Field>
 
-        <Field label="Miestas / rajonas" required error={errors.miestas} errId={id("miestas-err")} htmlFor={id("miestas")}>
+        <Field label="Miestas ar rajonas" required error={errors.miestas} errId={id("miestas-err")} htmlFor={id("miestas")}>
           <input {...field("miestas")} type="text" autoComplete="address-level2" required value={data.miestas}
             onChange={(e) => set("miestas", e.target.value)} className={inputCls("miestas")} />
         </Field>
 
-        <Field label="Paslaugos tipas" required error={errors.paslauga} errId={id("paslauga-err")} htmlFor={id("paslauga")}>
+        <Field label="Paslauga" required error={errors.paslauga} errId={id("paslauga-err")} htmlFor={id("paslauga")}>
           <select {...field("paslauga")} required value={data.paslauga}
             onChange={(e) => set("paslauga", e.target.value)} className={inputCls("paslauga")}>
             <option value="">Pasirinkite…</option>
@@ -179,7 +177,7 @@ export default function InquiryForm() {
           </select>
         </Field>
 
-        <Field label="Objekto tipas" required error={errors.objektas} errId={id("objektas-err")} htmlFor={id("objektas")}>
+        <Field label="Kur reikia darbų?" required error={errors.objektas} errId={id("objektas-err")} htmlFor={id("objektas")}>
           <select {...field("objektas")} required value={data.objektas}
             onChange={(e) => set("objektas", e.target.value)} className={inputCls("objektas")}>
             <option value="">Pasirinkite…</option>

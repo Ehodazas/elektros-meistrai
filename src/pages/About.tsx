@@ -9,49 +9,49 @@ import { stagger } from "../lib/stagger.ts";
 const principles = [
   {
     icon: Sparkles,
-    title: "Darbų kokybė",
-    text: "Tvarkingai sutvarkytos kabelių trasos, pažymėtos grupės ir švarus skydas nėra smulkmenos. Tai požymiai, kad instaliacija įrengta apgalvotai ir ją bus lengva prižiūrėti.",
+    title: "Pažymėtas skydas ir schema",
+    text: "Skyde pažymime kiekvieną grupę ir atiduodame instaliacijos schemą. Jei po kelerių metų prireiks ką nors keisti, bus aišku, kur kas yra.",
   },
   {
     icon: MessageSquare,
-    title: "Bendravimas su klientu",
-    text: "Paaiškiname, ką darysime ir kodėl, be nereikalingų terminų. Jei darbų metu paaiškėja kas nors netikėto, pirmiausia informuojame jus ir tik suderinę tęsiame.",
+    title: "Aiškūs susitarimai",
+    text: "Paprastai paaiškiname, ką darysime ir kodėl. Jei dirbdami randame tai, ko nebuvo sąmatoje, pirmiausia pasitariame su jumis.",
   },
   {
     icon: ShieldCheck,
-    title: "Elektros sauga",
-    text: "Dirbame atjungę įtampą, naudojame tinkamus įrankius ir apsaugos priemones. Instaliaciją projektuojame su nuotėkio srovės ir perkrovos apsauga.",
+    title: "Saugus darbas",
+    text: "Dirbame atjungę elektrą, naudojame apsaugos priemones. Skyde įrengiame apsaugą nuo perkrovos ir nuotėkio srovės.",
   },
   {
     icon: CalendarCheck,
-    title: "Darbų planavimas",
-    text: "Prieš pradedant aptariame darbų eigą, terminus ir tai, kaip elektros darbai derės su kitais remonto etapais – tinkavimu, dažymu ar baldų montavimu.",
+    title: "Suderintas laikas",
+    text: "Prieš pradėdami susitariame dėl terminų. Darbus suderiname su tinkavimu, dažymu ir baldų montavimu.",
   },
   {
     icon: Eye,
-    title: "Dėmesys detalėms",
-    text: "Lizdų aukštis, jungiklių vieta prie durų, apšvietimas virš darbo zonos – tokios detalės lemia, ar instaliacija bus patogi kasdien.",
+    title: "Patogios lizdų vietos",
+    text: "Kartu su jumis parenkame lizdų aukštį, jungiklių vietą prie durų ir šviestuvus virš darbastalio.",
   },
   {
     icon: Building2,
-    title: "Būstas ir verslas",
-    text: "Dirbame butuose, namuose ir komercinėse patalpose. Verslo klientams darbus planuojame taip, kad jie kuo mažiau trukdytų įprastai veiklai.",
+    title: "Darbai įmonėse",
+    text: "Įmonėse stengiamės dirbti tada, kai mažiausiai trukdome. Jei reikia, atvykstame ne darbo valandomis.",
   },
 ];
 
 const reasons = [
-  { icon: ShieldCheck, title: "Elektros sauga", text: "Netinkamai atlikti elektros darbai gali sukelti gaisrą ar elektros smūgį. Profesionalas žino, kaip parinkti laidus ir apsaugas pagal apkrovas." },
-  { icon: FileText, title: "Reikalavimų laikymasis", text: "Elektros įrenginių įrengimą reglamentuoja teisės aktai. Tinkamai įrengta instaliacija svarbi ir parduodant būstą ar keičiant patalpų paskirtį." },
-  { icon: Ruler, title: "Matavimai, ne spėjimai", text: "Gedimai nustatomi matavimo prietaisais, todėl keičiama tik tai, kas iš tikrųjų sugedę." },
-  { icon: CalendarCheck, title: "Planuojamas rezultatas", text: "Aiški sąmata, darbų eiga ir terminas leidžia suderinti elektros darbus su kitais remonto etapais." },
+  { icon: ShieldCheck, title: "Elektros sauga", text: "Dėl netinkamai parinktų laidų ar automatų gali kilti gaisras. Elektrikas juos parenka pagal prietaisų galią." },
+  { icon: FileText, title: "Teisės aktų reikalavimai", text: "Elektros įrenginių įrengimo tvarką nustato teisės aktai. Tai svarbu ir parduodant būstą ar keičiant patalpų paskirtį." },
+  { icon: Ruler, title: "Matavimo prietaisai", text: "Gedimo vieta randama matuojant, todėl nereikia keisti to, kas dar veikia." },
+  { icon: CalendarCheck, title: "Sąmata ir terminas", text: "Iš anksto žinote, kiek darbai kainuos ir kiek užtruks, todėl lengviau suplanuoti visą remontą." },
 ];
 
 export default function About() {
   return (
     <>
       <PageHeader
-        title="Elektros darbai be netikėtumų"
-        lead={`${company.name} – elektros instaliacijos ir remonto paslaugos namams ir verslui. Mums svarbu, kad darbai būtų atlikti saugiai, tvarkingai ir taip, kaip sutarta.`}
+        title="Kaip mes dirbame"
+        lead={`${company.name} įrengia ir taiso elektros instaliaciją butuose, namuose ir įmonėse.`}
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Apie mus" }]}
       />
 
@@ -62,15 +62,14 @@ export default function About() {
             <Photo name="cablesHands" alt="Elektriko rankos replėmis karpo ir rūšiuoja spalvotus laidus" sizes="(min-width: 1024px) 600px, 100vw" priority />
           </div>
           <div>
-            <h2 className="text-4xl font-extrabold sm:text-5xl">Gera elektros instaliacija yra ta, apie kurią negalvojate</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Pradedame nuo pokalbio ir apžiūros</h2>
             <div className="prose-lt mt-5 text-lg text-muted">
               <p>
-                Ji tiesiog veikia: automatai neišsijungia be priežasties, lizdai yra ten, kur jų reikia, o prireikus pridėti
-                naują prietaisą nereikia ardyti sienų.
+                Paklausiame, kaip naudosite patalpas, kokią techniką turite ir ką planuojate įsigyti vėliau. Apžiūrime skydą,
+                laidus ir sienas.
               </p>
               <p>
-                Kad taip būtų, kiekvieną darbą pradedame nuo pokalbio ir apžiūros, o ne nuo gręžimo. Tik supratę, kaip
-                naudosite patalpas, siūlome sprendimą ir pateikiame sąmatą.
+                Tada pasiūlome, ką daryti, ir pateikiame sąmatą. Jei dalį darbų galima atidėti, tai pasakome iš karto.
               </p>
             </div>
           </div>
@@ -81,7 +80,7 @@ export default function About() {
       <section className="border-y border-line bg-white py-16 md:py-24">
         <div className="wrap">
           <div className="max-w-2xl">
-            <h2 className="text-4xl font-extrabold sm:text-5xl">Principai, kurių laikomės kiekviename objekte</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Ko galite tikėtis</h2>
           </div>
           <ul className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {principles.map((p, i) => (
@@ -107,10 +106,10 @@ export default function About() {
             </div>
           </div>
           <div>
-            <h2 className="text-4xl font-extrabold sm:text-5xl">Nuo buto iki komercinių patalpų</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Butai, namai ir įmonių patalpos</h2>
             <p className="mt-5 text-lg text-muted">
-              Būste dažniausiai dirbame kartu su remontu: keičiame instaliaciją, skydus, montuojame apšvietimą. Komercinėse
-              patalpose prisitaikome prie nuomininkų darbo laiko, saugumo reikalavimų ir pastato administratoriaus taisyklių.
+              Butuose ir namuose dažniausiai dirbame remonto metu: keičiame laidus ir skydus, montuojame šviestuvus. Įmonių
+              patalpose derinamės prie darbo laiko ir pastato administratoriaus taisyklių.
             </p>
             <Link to="/paslaugos" className="link-arrow mt-6">
               Peržiūrėti paslaugas <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -123,10 +122,9 @@ export default function About() {
       <section className="border-y border-line bg-white py-16 md:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start" data-reveal="left">
-            <h2 className="text-4xl font-extrabold sm:text-5xl">Elektra – ne ta sritis, kur verta taupyti ant kokybės</h2>
+            <h2 className="text-4xl font-extrabold sm:text-5xl">Kodėl elektros darbus verta patikėti elektrikui</h2>
             <p className="mt-5 text-lg text-muted">
-              Elektros darbų klaidos dažnai nematomos iš karto, bet gali kainuoti brangiai. Todėl verta juos patikėti
-              žmonėms, kurie dirba atsakingai ir paaiškina savo sprendimus.
+              Blogai sujungtas laidas kurį laiką gali veikti, kol pradeda kaisti. Iš išorės tokios klaidos dažniausiai nematyti.
             </p>
             <div className="mt-8 hidden aspect-[4/3] overflow-hidden rounded-md lg:block">
               <Photo name="breakerGloves" alt="Elektrikas su apsauginėmis pirštinėmis tikrina automatinius jungiklius" sizes="480px" />

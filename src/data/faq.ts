@@ -4,7 +4,7 @@ import { emergency, safetyRule } from "./safety.ts";
 export const faq: { q: string; a: string }[] = [
   {
     q: "Kiek kainuoja elektriko paslaugos?",
-    a: "Kaina priklauso nuo darbų apimties, objekto ir medžiagų. Smulkius darbus galime įvertinti telefonu pagal aprašymą ar nuotraukas, didesniems – po apžiūros pateikiame raštišką sąmatą. Kaina nesikeičia be jūsų sutikimo.",
+    a: "Kaina priklauso nuo darbų kiekio, sienų ir medžiagų. Smulkių darbų kainą galime pasakyti pagal aprašymą ar nuotraukas, o dėl didesnių atvykstame apžiūrėti ir pateikiame sąmatą raštu. Be jūsų sutikimo kaina nesikeičia.",
   },
   {
     q: "Ar galite atvykti tą pačią dieną?",
@@ -12,18 +12,18 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Ar galiu pats nusipirkti medžiagas?",
-    a: "Galite. Prieš perkant suderinkime specifikaciją, kad kabeliai, automatai ir kita įranga atitiktų apkrovas ir reikalavimus.",
+    a: "Taip. Prieš pirkdami pasitarkite su mumis, kad kabeliai ir automatai tiktų jūsų prietaisų galiai.",
   },
   {
     q: "Kiek užtrunka buto elektros instaliacijos keitimas?",
-    a: "Tai priklauso nuo buto ploto, sienų tipo ir darbų apimties. Tikslų terminą nurodome sąmatoje po apžiūros ir suderiname jį su kitais remonto darbais.",
+    a: "Trukmė priklauso nuo buto ploto, sienų ir darbų kiekio. Terminą nurodome sąmatoje po apžiūros ir suderiname su kitais remonto darbais.",
   },
   {
-    q: "Ar pajungiate kaitlentes, orkaites ir kitą buitinę techniką?",
-    a: "Taip. Patikriname, ar esama linija ir apsauga tinka prietaiso galiai, ir, jei reikia, įrengiame atskirą liniją.",
+    q: "Ar prijungiate kaitlentes, orkaites ir kitą buitinę techniką?",
+    a: "Taip. Patikriname, ar esami laidai ir automatas tinka prietaiso galiai. Jei netinka, nutiesiame atskirą liniją.",
   },
   {
     q: "Ar dirbate su įmonėmis ir daugiabučių administratoriais?",
-    a: "Taip – biurai, prekybos patalpos, sandėliai, daugiabučių laiptinės ir bendros erdvės. Darbus galime planuoti ne darbo valandomis.",
+    a: "Taip. Dirbame biuruose, parduotuvėse, sandėliuose ir daugiabučių laiptinėse. Darbus galime atlikti ne darbo valandomis.",
   },
 ];

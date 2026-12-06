@@ -29,9 +29,9 @@ export const issues: Issue[] = [
     level: "caution",
     service: "Gedimų šalinimas",
     advice: [
-      "Nejunkite automato vis iš naujo ir nelaikykite jo jėga – apsauga suveikia dėl priežasties.",
+      "Nejunkite automato vis iš naujo ir nelaikykite jo jėga – jis išjungia elektrą, kad laidai neperkaistų.",
       "Jei žinote, kuris prietaisas buvo įjungtas prieš pat išsijungimą, jo nebenaudokite. Kištuką traukite tik tada, kai lizdas nekaista ir nepažeistas.",
-      "Priežastį (perkrovą, izoliacijos pažeidimą ar drėgmę) elektrikas nustatys matavimais.",
+      "Ar kalta per didelė apkrova, drėgmė, ar pažeistas laidas, elektrikas nustatys matuodamas.",
     ],
     hint: "Kada išsijungia (įjungus konkretų prietaisą, lyjant, atsitiktinai), kuri patalpų dalis lieka be elektros.",
   },
@@ -41,7 +41,7 @@ export const issues: Issue[] = [
     level: "caution",
     service: "Gedimų šalinimas",
     advice: [
-      "Pasiteiraukite, ar elektra yra kaimynams ir bendrose patalpose. Jei jos nėra visame pastate, tai gali būti tinklo sutrikimas – apie jį praneškite elektros tinklų operatoriui.",
+      "Pasiteiraukite, ar elektra yra kaimynams ir bendrose patalpose. Jei jos nėra visame pastate, praneškite elektros tinklų operatoriui.",
       "Jei elektros nėra tik jūsų patalpose ar jų dalyje, nebandykite ardyti lizdų, jungiklių ar skydo.",
     ],
     hint: "Kurios patalpos ar prietaisai be elektros, ar prieš tai buvo atliekami kokie nors darbai.",
@@ -75,15 +75,15 @@ export const issues: Issue[] = [
     label: "Neveikia apšvietimas",
     level: "routine",
     service: "Apšvietimo montavimas",
-    advice: ["Nurodykite, ar neveikia vienas šviestuvas, ar visa patalpų grupė – tai padės greičiau įvertinti darbų apimtį."],
-    hint: "Kiek šviestuvų neveikia, kokio tipo (lubiniai, LED juostos, lauko) ir ar pakeitus lemputę nepadėjo.",
+    advice: ["Parašykite, ar nešviečia vienas šviestuvas, ar keliose patalpose iš karto."],
+    hint: "Kiek šviestuvų neveikia, kokio tipo (lubiniai, LED juostos, lauko) ir ar pakeitus lemputę niekas nepasikeitė.",
   },
   {
     id: "instaliacija",
     label: "Reikia naujos elektros instaliacijos",
     level: "routine",
     service: "Elektros instaliacija",
-    advice: ["Nurodykite objekto tipą ir apytikslį plotą – pagal tai suderinsime apžiūrą ir paruošime sąmatą."],
+    advice: ["Parašykite, ar tai butas, namas, ar įmonės patalpos, ir koks apytikslis plotas. Tada suderinsime apžiūros laiką."],
     hint: "Apytikslis plotas, ar vyksta remontas, ar keičiama visa instaliacija, ar tik dalis.",
   },
   {
@@ -91,7 +91,7 @@ export const issues: Issue[] = [
     label: "Kita problema",
     level: "routine",
     service: "Kita",
-    advice: ["Trumpai aprašykite situaciją – atsakysime ir pasiūlysime, kaip spręsti."],
+    advice: ["Trumpai aprašykite, kas nutiko. Atsakysime, ar galime padėti."],
     hint: "Kas nutiko arba ką reikia atlikti.",
   },
 ];

@@ -46,15 +46,15 @@ export function validateInquiry(d: InquiryData): InquiryErrors {
   const e: InquiryErrors = {};
   if (d.vardas.trim().length < 2) e.vardas = "Įrašykite savo vardą.";
   if (!d.telefonas.trim()) e.telefonas = "Įrašykite telefono numerį.";
-  else if (!isValidLtPhone(d.telefonas)) e.telefonas = "Neteisingas numeris. Pavyzdys: +370 612 34567 arba 8 612 34567.";
+  else if (!isValidLtPhone(d.telefonas)) e.telefonas = "Patikrinkite numerį, pvz., +370 612 34567.";
   if (d.elPastas.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.elPastas.trim()))
-    e.elPastas = "Neteisingas el. pašto adresas. Pavyzdys: vardas@pastas.lt";
+    e.elPastas = "Patikrinkite el. pašto adresą, pvz., vardas@pastas.lt.";
   if (d.miestas.trim().length < 2) e.miestas = "Nurodykite miestą arba rajoną.";
-  if (!d.paslauga) e.paslauga = "Pasirinkite paslaugos tipą.";
-  if (!d.objektas) e.objektas = "Pasirinkite objekto tipą.";
+  if (!d.paslauga) e.paslauga = "Pasirinkite paslaugą.";
+  if (!d.objektas) e.objektas = "Pasirinkite, kur reikia darbų.";
   if (d.aprasymas.trim().length < 10) e.aprasymas = "Trumpai aprašykite darbus (bent 10 simbolių).";
   else if (d.aprasymas.length > 3000) e.aprasymas = "Aprašymas per ilgas (daugiausia 3000 simbolių).";
-  if (!d.sutikimas) e.sutikimas = "Norėdami išsiųsti užklausą, sutikite su duomenų tvarkymu.";
+  if (!d.sutikimas) e.sutikimas = "Pažymėkite, kad sutinkate su duomenų tvarkymu.";
   return e;
 }
 
@@ -88,7 +88,7 @@ export function validateCallback(d: CallbackData): CallbackErrors {
   const e: CallbackErrors = {};
   if (d.vardas.trim().length < 2) e.vardas = "Įrašykite vardą.";
   if (!d.telefonas.trim()) e.telefonas = "Įrašykite telefono numerį.";
-  else if (!isValidLtPhone(d.telefonas)) e.telefonas = "Pavyzdys: +370 612 34567";
+  else if (!isValidLtPhone(d.telefonas)) e.telefonas = "Patikrinkite numerį, pvz., +370 612 34567.";
   if (d.problema.length > 1000) e.problema = "Daugiausia 1000 simbolių.";
   return e;
 }

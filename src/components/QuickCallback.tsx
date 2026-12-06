@@ -54,7 +54,7 @@ export default function QuickCallback() {
         </span>
         <div>
           <h2 className="text-2xl font-extrabold">Perskambinsime jums</h2>
-          <p className="text-sm text-muted">Palikite numerį – susisieksime darbo metu.</p>
+          <p className="text-sm text-muted">Skambiname darbo valandomis.</p>
         </div>
       </div>
 
@@ -66,7 +66,7 @@ export default function QuickCallback() {
       {status === "demo" && (
         <p role="status" className="mt-5 flex gap-2 rounded-sm bg-blue/5 p-3 text-sm">
           <Info className="h-5 w-5 shrink-0 text-blue" aria-hidden="true" />
-          <span>Demonstracinis režimas: duomenys teisingi, bet prašymas <strong>nebuvo išsiųstas</strong>.</span>
+          <span>Svetainė demonstracinė, todėl prašymas <strong>nebuvo išsiųstas</strong>.</span>
         </p>
       )}
       {status === "error" && (
