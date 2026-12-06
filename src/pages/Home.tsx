@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { Clock, MapPin } from "lucide-react";
 import BreakerBoard from "../components/BreakerBoard.tsx";
+import CallCta from "../components/CallCta.tsx";
 import EstimateSample from "../components/EstimateSample.tsx";
 import Faq from "../components/Faq.tsx";
 import IssueAssistant from "../components/IssueAssistant.tsx";
@@ -28,31 +28,32 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO – the headline spans the same width as the board below it */}
-      <section className="bg-panel pb-8 lg:pb-6">
-        <div className="wrap pt-4 lg:pt-6">
+      {/* HERO – headline, one action, then the board across the full content width */}
+      <section className="bg-panel pb-10 lg:pb-16">
+        <div className="wrap pt-7 lg:pt-12">
           <h1 className="hero-title rise">
             Elektros darbai <span className="whitespace-nowrap">namams ir verslui</span>
           </h1>
-          <div className="rise rise-2 mt-2 flex flex-col lg:mt-3 lg:flex-row lg:items-baseline lg:justify-between">
-            <p className="text-ink sm:text-lg">Įjunkite, ko reikia, ir pamatysite kainą.</p>
-            <dl className="flex flex-wrap gap-x-3 text-[0.875rem] min-[380px]:text-[0.95rem] font-semibold text-navy sm:gap-x-6 sm:text-base">
-              <div className="flex items-center gap-2">
-                <dt className="sr-only">Aptarnaujama teritorija</dt>
-                <MapPin className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
-                <dd>
-                  {company.serviceArea || placeholders.serviceArea}
-                  {company.demoMode && <span className="ml-1 text-sm font-normal text-muted">(DEMO)</span>}
-                </dd>
-              </div>
-              <div className="flex items-center gap-2">
-                <dt className="sr-only">Darbo laikas</dt>
-                <Clock className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
-                <dd>I–V {company.hours[0].time}</dd>
-              </div>
-            </dl>
+          <div className="rise rise-2 mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mt-4">
+            <div>
+              <p className="text-ink sm:text-lg">Įjunkite, ko reikia, ir pamatysite kainą.</p>
+              <dl className="mt-1 flex flex-wrap gap-x-3 text-[0.875rem] font-semibold text-navy min-[380px]:text-[0.95rem] sm:gap-x-6 sm:text-base">
+                <div>
+                  <dt className="sr-only">Aptarnaujama teritorija</dt>
+                  <dd>
+                    {company.serviceArea || placeholders.serviceArea}
+                    {company.demoMode && <span className="ml-1 text-sm font-normal text-muted">(DEMO)</span>}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="sr-only">Darbo laikas</dt>
+                  <dd>I–V {company.hours[0].time}</dd>
+                </div>
+              </dl>
+            </div>
+            <CallCta className="btn btn-primary shrink-0 lg:min-h-14 lg:px-8" />
           </div>
-          <div className="rise rise-3 mt-3 lg:mt-4">
+          <div className="rise rise-3 mt-6 lg:mt-9">
             <BreakerBoard />
           </div>
         </div>
@@ -63,18 +64,19 @@ export default function Home() {
       {/* SAFETY – marked with the green/yellow of the protective earth conductor */}
       <section id="problema" aria-labelledby="urgent-h" className="scroll-mt-20 bg-white">
         <div className="earth-stripe" aria-hidden="true" />
-        <div className="wrap grid gap-10 py-12 md:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-20">
-          <div>
+        <div className="wrap grid gap-10 py-12 md:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div className="flex flex-col">
             <h2 id="urgent-h" className="text-5xl font-extrabold sm:text-6xl">Kibirkščiuoja, kaista ar dingo elektra?</h2>
             <p className="mt-5 text-lg text-ink">
               Nelieskite laidų, neardykite lizdų ir nelaikykite išmušusio automato jėga. Jei tai saugu ir jungiklis lengvai
               pasiekiamas, atjunkite elektrą.
             </p>
-            <p className="mt-4 text-lg font-bold text-navy">
-              Dūmai ar ugnis – išeikite ir skambinkite{" "}
-              <a href="tel:112" className="inline-block bg-navy px-2 text-white">112</a>
+            <Link to="/paslaugos/gedimu-diagnostika" className={`mt-4 self-start ${linkCls}`}>Kaip ieškome gedimų</Link>
+            {/* Desktop: stands at the foot of the column, level with the assistant's lower edge */}
+            <p className="mt-5 flex items-center gap-5 border-t-2 border-navy pt-5 text-lg leading-snug font-bold text-navy lg:mt-auto lg:gap-7 lg:text-xl">
+              <a href="tel:112" className="font-display text-7xl leading-[0.8] font-extrabold lg:text-9xl lg:leading-[0.8]" aria-label="Skambinti 112">112</a>
+              <span>Dūmai ar ugnis? Išeikite iš patalpos ir skambinkite.</span>
             </p>
-            <Link to="/paslaugos/gedimu-diagnostika" className={`mt-5 ${linkCls}`}>Kaip ieškome gedimų</Link>
           </div>
           <IssueAssistant />
         </div>

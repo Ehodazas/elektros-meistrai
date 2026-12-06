@@ -48,16 +48,8 @@ function headFor(p: PageSeo, opts: { noindex?: boolean } = {}): string {
     tags.push(`<link rel="canonical" href="${pageUrl(p)}" />`, `<meta property="og:url" content="${pageUrl(p)}" />`);
   }
   if (p.ogImage) tags.push(`<meta property="og:image" content="${esc(ogUrl(p.ogImage))}" />`, `<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`);
-  if (p.path === "/") tags.push(heroPreload(), jsonLd());
+  if (p.path === "/") tags.push(jsonLd());
   return tags.join("\n    ");
-}
-
-/** Preload the home hero photo (the LCP element) so it starts downloading before CSS/JS. */
-function heroPreload(): string {
-  const gen = JSON.parse(readFileSync("src/data/photos.generated.json", "utf8")) as Record<string, { widths: number[] }>;
-  const base = env.BASE_PATH || "/";
-  const srcset = gen.kitchenEvening.widths.map((w) => `${base}images/kitchenEvening-${w}.webp ${w}w`).join(", ");
-  return `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset}" imagesizes="660px" media="(min-width: 1024px)" fetchpriority="high" />`;
 }
 
 function jsonLd(): string {

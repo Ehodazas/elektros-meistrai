@@ -54,29 +54,26 @@
 }
 
 @layer components {
-  /* Headline as wide as the board: one line on desktop, two on phones. */
-  .hero-title { @apply font-extrabold; font-size: clamp(2.6rem, 13.2vw, 5rem); line-height: 0.92; }
-  @media (min-width: 1024px) { .hero-title { font-size: min(7.85vw, 6.2rem); white-space: nowrap; } }
+  .hero-title { @apply font-extrabold; font-size: clamp(2.2rem, 9.8vw, 3.75rem); line-height: 0.95; }
+  @media (min-width: 1024px) { .hero-title { font-size: min(5.7vw, 4.5rem); } }
 
-  /* --- Distribution board --- */
-  .board { @apply relative rounded-md bg-white p-2 shadow-[inset_0_0_0_1px_var(--color-rail),0_18px_30px_-26px_rgba(16,29,48,0.6)]; }
+  /* --- Distribution board: one enclosure, one row of breakers on a rail, one information strip --- */
+  .board { @apply overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_var(--color-rail)]; }
+  .board-window { @apply relative bg-[#dde3e9] p-1.5 sm:px-8 sm:py-2.5; }
   .din-rail { height: 2.5rem; background: radial-gradient(ellipse 14px 4px at 24px 50%, #8d99a6 98%, transparent) 0 0 / 48px 100%, linear-gradient(#d5dce3, var(--color-rail) 18%, #c7d0d9 50%, var(--color-rail) 82%, #97a3b0); }
-  .breaker { @apply relative flex cursor-pointer flex-col items-stretch rounded-sm text-center; }
-  .breaker-body { @apply flex items-center justify-center gap-3 rounded-t-sm bg-[#f6f7f8] px-1 py-1.5 sm:flex-col shadow-[inset_0_0_0_1px_#aab5c1] transition-colors sm:gap-2 sm:py-2.5; }
-  .breaker:hover .breaker-body { @apply bg-white; }
-  .screw { @apply hidden h-3 w-3 sm:[@media(min-height:820px)]:block rounded-full bg-[#c3ccd5] shadow-[inset_0_0_0_1px_#8d99a6] sm:h-3.5 sm:w-3.5; background-image: linear-gradient(45deg, transparent 44%, #5d6b7a 44% 56%, transparent 56%); }
-  .breaker-rating { @apply font-display text-sm leading-none font-bold whitespace-nowrap text-muted sm:text-lg; }
-  .lever-slot { @apply relative block h-9 w-7 rounded-sm bg-[#3a4757] sm:h-14 sm:w-10; }
-  .lever { @apply absolute inset-x-1 bottom-1 h-4 rounded-[3px] bg-[#8996a5] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] sm:h-6; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
-  .breaker[aria-selected="true"] .lever { @apply bg-amber; transform: translateY(-75%); }
-  @media (min-width: 640px) { .breaker[aria-selected="true"] .lever { transform: translateY(-100%); } }
-  .breaker-label { @apply block rounded-b-sm bg-white px-0.5 py-1.5 font-display leading-none font-bold sm:py-2 text-navy shadow-[inset_0_0_0_1px_#aab5c1]; font-size: clamp(1.05rem, 2vw, 1.45rem); }
-  .breaker[aria-selected="true"] .breaker-label { @apply bg-navy text-white shadow-none; }
+  /* 1px gaps show the dark seams between modules, like breakers pushed together on a rail. */
+  .breakers { @apply relative grid grid-cols-3 gap-px bg-[#aab5c1] shadow-[0_0_0_1px_#aab5c1] sm:grid-cols-6; }
+  .breaker { @apply relative flex cursor-pointer flex-col items-center bg-[#f6f7f8] pt-2 transition-colors hover:bg-white focus-visible:z-10 sm:pt-2.5; }
+  .lever-slot { @apply relative block h-8 w-14 rounded-sm bg-[#3a4757] sm:h-10 sm:w-16; }
+  .lever { @apply absolute inset-x-1 bottom-1 h-3 rounded-[3px] bg-[#8996a5] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] sm:h-4; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+  .breaker[aria-selected="true"] .lever { @apply bg-amber; transform: translateY(-100%); }
+  .breaker-label { @apply mt-2 block w-full border-b-4 border-transparent px-0.5 pb-1 font-display leading-none font-bold text-navy transition-colors sm:mt-2.5 sm:pb-1.5; font-size: clamp(1.1rem, 1.9vw, 1.35rem); }
+  .breaker[aria-selected="true"] { @apply bg-white; }
+  .breaker[aria-selected="true"] .breaker-label { @apply border-amber; }
 
-  /* Desktop: the lit panel takes what is left of the first screen, so a click always shows its result. */
-  @media (min-width: 1024px) { .circuit { height: clamp(11.5rem, calc(100svh - 30rem), 28rem); } }
-  @media (min-width: 1024px) and (min-height: 820px) { .circuit { height: clamp(11.5rem, calc(100svh - 33.5rem), 28rem); } }
-  @media (min-width: 640px) and (max-height: 700px) { .breaker .lever-slot { height: 2.75rem; } .breaker .lever { height: 1.125rem; } }
+  /* Information strip of the switched-on service */
+  .circuit { @apply invisible col-start-1 row-start-1 flex flex-col gap-2 p-4 opacity-0 sm:p-6 lg:grid lg:grid-cols-[14rem_1fr_15rem_auto] lg:items-center lg:gap-8 lg:px-8 lg:py-5; }
+  .circuit[data-on="true"] { @apply visible opacity-100; transition: opacity 0.2s ease-out; }
 
   /* The same lever lying on its side: marks the chosen problem in the assistant. */
   .lever-slot-x { @apply relative block h-6 w-11 shrink-0 rounded-sm bg-[#3a4757]; }
@@ -138,13 +135,6 @@
 .reveal-ready [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--i, 0) * 80ms); }
 .reveal-ready [data-reveal="mask"].is-visible { clip-path: inset(0 0 0 0); }
 
-/* Switching on a circuit: the wire runs down from the breaker, then the photo lights up. */
-.live-wire { --x: var(--x3); left: calc(var(--board-pad) + (100% - 2 * var(--board-pad)) * var(--x)); position: absolute; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: var(--color-amber); transform-origin: top; animation: live-wire 0.22s var(--hero-delay, 0s) ease-in both; }
-@media (min-width: 640px) { .live-wire { --x: var(--x6); } }
-@keyframes live-wire { from { transform: scaleY(0); } to { transform: none; } }
-.light-up img { animation: light-up 0.45s calc(var(--hero-delay, 0s) + 0.16s) ease-out both; }
-@keyframes light-up { from { filter: brightness(0.28) saturate(0.5); } 35% { filter: brightness(0.75) saturate(0.8); } 45% { filter: brightness(0.5) saturate(0.7); } to { filter: none; } }
-
 /* Inquiry assistant step change */
 @keyframes assist-in {
   from { opacity: 0; transform: translateX(10px); }
@@ -175,7 +165,7 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .page-in, .assist-in, .live-wire, .light-up img { animation: none !important; }
+  .page-in, .assist-in { animation: none !important; }
 }
 
 /* Long home page: sections far below the fold are laid out only when they come near the viewport. */

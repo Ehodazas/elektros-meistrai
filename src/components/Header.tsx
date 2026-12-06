@@ -101,7 +101,8 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-3 lg:ml-6">
           <PhoneLink className="hidden items-center gap-2 text-[1rem] font-bold text-navy hover:text-blue xl:inline-flex" />
-          <CallCta className="btn btn-primary hidden sm:inline-flex" />
+          {/* On the home page the hero holds the one primary button */}
+          <CallCta className={`btn hidden sm:inline-flex ${pathname === "/" ? "btn-outline text-navy" : "btn-primary"}`} />
           <button
             ref={toggleRef}
             type="button"
