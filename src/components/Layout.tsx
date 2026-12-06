@@ -66,7 +66,7 @@ export default function Layout() {
             <p className="flex items-center gap-2">
               <Info className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
               <span>
-                Demonstracinė svetainė: įmonė, kontaktai ir projektai yra pavyzdiniai.{" "}
+                Demonstracinė svetainė<span className="max-sm:hidden">: įmonė, kontaktai ir projektai yra pavyzdiniai</span>.{" "}
                 <Link to="/apie-mus#demo" className="underline underline-offset-2 hover:text-white">Daugiau</Link>
               </span>
             </p>

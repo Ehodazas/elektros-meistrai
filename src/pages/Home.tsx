@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { Clock, MapPin } from "lucide-react";
 import BreakerBoard from "../components/BreakerBoard.tsx";
-import CallCta from "../components/CallCta.tsx";
 import EstimateSample from "../components/EstimateSample.tsx";
 import Faq from "../components/Faq.tsx";
 import IssueAssistant from "../components/IssueAssistant.tsx";
@@ -30,36 +29,30 @@ export default function Home() {
   return (
     <>
       {/* HERO – the headline spans the same width as the board below it */}
-      <section className="bg-panel pb-12 md:pb-20">
-        <div className="wrap pt-6 sm:pt-10">
+      <section className="bg-panel pb-8 lg:pb-6">
+        <div className="wrap pt-4 lg:pt-6">
           <h1 className="hero-title rise">
             Elektros darbai <span className="whitespace-nowrap">namams ir verslui</span>
           </h1>
-          <div className="rise rise-2 mt-4 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-            <div>
-              <p className="max-w-xl text-lg text-ink">Įjunkite, ko reikia, ir pamatysite darbus bei orientacinę kainą. Galutinę sumą suderiname raštu.</p>
-              <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-semibold text-navy">
-                <div className="flex items-center gap-2">
-                  <dt className="sr-only">Aptarnaujama teritorija</dt>
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                  <dd>
-                    {company.serviceArea || placeholders.serviceArea}
-                    {company.demoMode && <span className="ml-1.5 text-sm font-normal text-muted">(DEMO)</span>}
-                  </dd>
-                </div>
-                <div className="flex items-center gap-2">
-                  <dt className="sr-only">Darbo laikas</dt>
-                  <Clock className="h-4 w-4" aria-hidden="true" />
-                  <dd>I–V {company.hours[0].time}</dd>
-                </div>
-              </dl>
-            </div>
-            <div className="flex shrink-0 gap-3">
-              <CallCta className="btn btn-primary flex-1 sm:flex-none" />
-              <Link to="/kainos" className="btn btn-outline text-navy">Kainos</Link>
-            </div>
+          <div className="rise rise-2 mt-2 flex flex-col lg:mt-3 lg:flex-row lg:items-baseline lg:justify-between">
+            <p className="text-ink sm:text-lg">Įjunkite, ko reikia, ir pamatysite kainą.</p>
+            <dl className="flex flex-wrap gap-x-3 text-[0.875rem] min-[380px]:text-[0.95rem] font-semibold text-navy sm:gap-x-6 sm:text-base">
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Aptarnaujama teritorija</dt>
+                <MapPin className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+                <dd>
+                  {company.serviceArea || placeholders.serviceArea}
+                  {company.demoMode && <span className="ml-1 text-sm font-normal text-muted">(DEMO)</span>}
+                </dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Darbo laikas</dt>
+                <Clock className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+                <dd>I–V {company.hours[0].time}</dd>
+              </div>
+            </dl>
           </div>
-          <div className="rise rise-3 mt-6">
+          <div className="rise rise-3 mt-3 lg:mt-4">
             <BreakerBoard />
           </div>
         </div>
@@ -106,6 +99,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <Link to="/kainos" className={`mt-6 ${linkCls}`}>Visos orientacinės kainos</Link>
           </div>
         </div>
       </section>

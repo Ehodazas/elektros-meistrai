@@ -84,19 +84,25 @@ for (const path of PAGES) {
   });
 }
 
-test("@cta call CTA, area and hours visible without scrolling on home", async ({ page }) => {
+test("@cta first screen: contact, area, hours, all breakers and the price", async ({ page }) => {
   await page.goto("/");
   const hero = page.locator("main section").first();
-  const cta = hero.getByRole("link", { name: "Kviesti elektriką" });
-  await expect(cta).toBeVisible();
-  await expect(hero.getByRole("link", { name: "Kainos", exact: true })).toBeVisible();
-  await expect(hero.getByText("Vilnius ir Vilniaus rajonas")).toBeVisible();
-  await expect(hero.getByText(/8:00–18:00/)).toBeVisible();
   const vh = page.viewportSize()!.height;
-  const box = (await cta.boundingBox())!;
-  // On phones the sticky call bar covers the bottom ~70 px.
+  // On phones the sticky call bar covers the bottom ~70 px and is itself the call to action.
   const limit = isPhone(page) ? vh - 70 : vh;
-  expect(box.y + box.height, "CTA bottom edge").toBeLessThanOrEqual(limit);
+  const contact = isPhone(page) ? page.locator("div.fixed.bottom-0").getByRole("link", { name: /Užklausa/ }) : page.locator("header").getByRole("link", { name: "Kviesti elektriką" });
+  await expect(contact).toBeInViewport({ ratio: 1 });
+  await expect(hero.getByText("Vilnius ir Vilniaus rajonas")).toBeInViewport();
+  await expect(hero.getByText(/8:00–18:00/)).toBeInViewport();
+  const panel = page.getByRole("tabpanel");
+  for (const tab of await page.getByRole("tab").all()) {
+    await tab.click();
+    for (const el of [tab, panel.getByRole("heading"), panel.getByText("€")]) {
+      const box = (await el.boundingBox())!;
+      expect(box.y + box.height, await tab.innerText()).toBeLessThanOrEqual(limit);
+    }
+  }
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
 test("@cta phone CTA reachable on phones", async ({ page }) => {

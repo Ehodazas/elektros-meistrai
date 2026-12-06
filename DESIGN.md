@@ -36,7 +36,7 @@ Kita: asistento žingsnių keitimas, sąmatos įslinkimas, projektų nuotraukų 
 
 ## Business functionality
 `@board` skydelis · `@assistant` gedimo asistentas → užpildyta forma · `@form` užklausa (validacija, sąžiningas demo režimas) · `@prices` kainos → forma ·
-`@cta` skambutis, teritorija ir laikas pirmame ekrane · `@nav` nuorodos ir meniu · `@motion` · `@layout`.
+`@cta` pirmame ekrane be slinkimo: skambutis, teritorija, laikas, visi automatai, įjungtos paslaugos pavadinimas ir kaina · `@nav` nuorodos ir meniu · `@motion` · `@layout`.
 
 ## Turinio taisyklės
 Neišgalvoti sertifikatų, garantijų, atsiliepimų, 24/7, atvykimo terminų. [DEMO]: teritorija, darbo laikas, kainos, sąmatos pavyzdys, projektai.
@@ -45,3 +45,4 @@ Neišgalvoti sertifikatų, garantijų, atsiliepimų, 24/7, atvykimo terminų. [D
 - 2026-12: konkurentai (pelnoruna, mindeselektra, elektrikaskaunas, elektrik.lt, urbanfix) – trūko kainų ir teritorijos; pridėta.
 - 2026-12: V2 atrodė panaši į kitus projektus → hero ir pagrindinio puslapio struktūra perkurti aplink skydelį.
 - 2026-12: asistentas perdarytas kaip skydo grandinių sąrašas (gulsčia svirtelė, be P-01 kodų); virtuvės nuotrauka – vakaras bute; telefone nuotraukos pavadinimas po ja, kontaktų bloke du mygtukai.
+- 2026-12: hero telpa į vieną ekraną – liko antraštė, teritorija, laikas, skydelis, viena kaina ir mygtukas. Darbų sąrašai – paslaugų puslapiuose, visos kainos – nuoroda prie sąmatos. Skambutis – viršutinėje (kompiuteris) arba apatinėje (telefonas) juostoje.
