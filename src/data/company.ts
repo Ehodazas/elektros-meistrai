@@ -33,7 +33,7 @@ export const company = {
   email: "",
 
   /** Aptarnaujama teritorija, pvz. "Vilnius ir Vilniaus rajonas". */
-  serviceArea: "",
+  serviceArea: "Vilnius ir Vilniaus rajonas",
 
   /** Biuro / sandėlio adresas, jei norite jį rodyti. Tuščias – nerodomas. */
   address: "",
@@ -56,7 +56,7 @@ export const company = {
    * pagrindiniame ir kontaktų puslapyje. Tuščias – sąrašas nerodomas.
    * Pvz.: ["Vilnius", "Vilniaus rajonas", "Trakai"]
    */
-  serviceAreas: [] as string[],
+  serviceAreas: ["Vilnius", "Vilniaus rajonas", "Trakai", "Elektrėnai", "Nemenčinė"] as string[],
 
   /**
    * Skaičiai su animacija (pvz. įvykdytų projektų skaičius). Įrašykite TIK

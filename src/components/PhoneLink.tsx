@@ -28,14 +28,14 @@ export default function PhoneLink({ className = "", label, showIcon = true, icon
     <Link
       to="/kontaktai"
       className={className}
-      aria-label="Telefono numeris dar nenurodytas – pereiti į kontaktų puslapį"
       title="Demonstracinis numeris – skambinimas išjungtas"
     >
       {showIcon && <Phone className={iconClassName} aria-hidden="true" />}
       <span>{label ?? placeholders.phone}</span>
-      <span className="rounded-sm bg-current/15 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider opacity-80">
+      <span className="rounded-sm border border-current/50 px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider">
         demo
       </span>
+      <span className="sr-only">(numeris nenurodytas, atidaromas kontaktų puslapis)</span>
     </Link>
   );
 }

@@ -5,7 +5,7 @@ import Photo from "./Photo.tsx";
 import type { PhotoKey } from "../data/photos.ts";
 
 export default function CtaBand({
-  title = "Aprašykite darbus – pasiūlysime sprendimą",
+  title = "Aprašykite, ką reikia atlikti",
   text = "Užpildykite trumpą užklausą arba paskambinkite. Suderinsime apžiūros laiką ir po jos pateiksime aiškią sąmatą.",
   photo = "socketsPliers",
   photoAlt = "Elektrikas montuoja lizdus ir jungiklius naujame bute",
@@ -24,7 +24,7 @@ export default function CtaBand({
         <div className="grid overflow-hidden rounded-md bg-blue text-white md:grid-cols-[1.2fr_1fr]">
           <div className="p-8 sm:p-10 lg:p-14">
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl">{title}</h2>
-            <p className="mt-4 max-w-lg text-white/85">{text}</p>
+            <p className="mt-4 max-w-lg text-white">{text}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to={`/kontaktai${query}#uzklausa`} className="btn btn-primary">
                 Gauti pasiūlymą <ArrowRight className="h-4 w-4" aria-hidden="true" />

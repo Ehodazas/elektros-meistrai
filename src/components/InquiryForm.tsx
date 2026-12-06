@@ -119,7 +119,7 @@ export default function InquiryForm() {
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
         {status === "success" && (
           <Notice tone="success" title="Užklausa išsiųsta">
-            Ačiū! Gavome jūsų užklausą ir susisieksime artimiausiu darbo metu.
+            Užklausą gavome. Susisieksime darbo valandomis.
           </Notice>
         )}
         {status === "demo" && (
@@ -231,7 +231,7 @@ export default function InquiryForm() {
               "Siųsti užklausą"
             )}
           </button>
-          <p className="text-sm text-muted">Įprastai atsakome per vieną darbo dieną.</p>
+          <p className="text-sm text-muted">Atsakome darbo valandomis.</p>
         </div>
       </form>
     </div>

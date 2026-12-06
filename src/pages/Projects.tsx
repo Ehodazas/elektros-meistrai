@@ -81,7 +81,7 @@ export default function Projects() {
             {visible.map((p, i) => (
               <li key={p.id} data-reveal style={stagger(i % 3)}>
                 <button type="button" onClick={() => update("projektas", p.id)} className="img-zoom group block w-full text-left">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-line">
+                  <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden rounded-md bg-line">
                     <Photo name={p.images[0].key} alt={p.images[0].alt} sizes="(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw" />
                     {company.demoMode && (
                       <span className="absolute top-3 left-3 rounded-sm bg-white/90 px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wider text-navy">

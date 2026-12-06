@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { NavLink, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo.tsx";
 import PhoneLink from "./PhoneLink.tsx";
+import CallCta from "./CallCta.tsx";
 
 export const navItems = [
   { to: "/", label: "Pagrindinis", end: true },
   { to: "/paslaugos", label: "Paslaugos", end: false },
+  { to: "/kainos", label: "Kainos", end: false },
   { to: "/atlikti-darbai", label: "Atlikti darbai", end: false },
   { to: "/apie-mus", label: "Apie mus", end: false },
   { to: "/kontaktai", label: "Kontaktai", end: false },
@@ -78,7 +80,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow ${
+      className={`sticky top-0 z-40 border-b bg-white transition-shadow ${
         scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(16,29,48,0.25)]" : "border-transparent"
       }`}
     >
@@ -99,9 +101,7 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-3 lg:ml-6">
           <PhoneLink className="hidden items-center gap-2 font-display text-[0.93rem] font-bold text-navy hover:text-blue xl:inline-flex" />
-          <Link to="/kontaktai#uzklausa" className="btn btn-primary hidden sm:inline-flex">
-            Gauti pasiūlymą
-          </Link>
+          <CallCta className="btn btn-primary hidden sm:inline-flex" />
           <button
             ref={toggleRef}
             type="button"
@@ -152,9 +152,7 @@ export default function Header() {
             ))}
           </ul>
           <div className="mt-8 grid gap-3">
-            <Link to="/kontaktai#uzklausa" className="btn btn-primary w-full">
-              Gauti pasiūlymą
-            </Link>
+            <CallCta className="btn btn-primary w-full" />
             <PhoneLink className="btn btn-outline-light w-full" />
           </div>
         </nav>

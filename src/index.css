@@ -74,6 +74,7 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 font-display text-[0.95rem] font-bold
       transition-[background-color,color,transform,box-shadow] duration-200 select-none;
   }
+  .btn svg { flex-shrink: 0; }
   .btn:active { transform: translateY(1px); }
   .btn-primary { @apply bg-amber text-navy hover:bg-amber-dark; }
   .btn-blue { @apply bg-blue text-white hover:bg-blue-dark; }
@@ -87,7 +88,7 @@
   .link-arrow:hover svg { transform: translateX(3px); }
 
   .img-zoom img { @apply transition-transform duration-500 ease-out; }
-  .img-zoom:hover img { transform: scale(1.03); }
+  .img-zoom:hover img, .img-zoom:focus-visible img, .img-zoom:has(:focus-visible) img { transform: scale(1.03); }
 
   .prose-lt p + p { @apply mt-4; }
   .prose-lt h2 { @apply mt-10 mb-3 text-2xl font-bold; }
@@ -113,6 +114,9 @@
 .reveal-ready [data-reveal="right"] { transform: translateX(16px); }
 .reveal-ready [data-reveal="zoom"] { transform: scale(0.98); }
 .reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Mask reveal for photos: the image is uncovered from the bottom edge up */
+.reveal-ready [data-reveal="mask"] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal-ready [data-reveal="mask"].is-visible { clip-path: inset(0 0 0 0); }
 .reveal-ready .tech-rule[data-reveal] { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 .reveal-ready .tech-rule[data-reveal].is-visible { transform: none; }
 
@@ -185,17 +189,20 @@
   from { transform: scale(1.04); }
   to { transform: scale(1); }
 }
-.kenburns { animation: kenburns 9s ease-out both; }
+@media (min-width: 768px) { .kenburns { animation: kenburns 9s ease-out both; } }
 
 /* Hero entrance – once on load */
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.rise-2 { animation-delay: 0.08s; }
-.rise-3 { animation-delay: 0.16s; }
-.rise-4 { animation-delay: 0.24s; }
+/* Sequential hero entrance: 6 steps, ~0.9 s in total */
+.rise { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.07s; }
+.rise-3 { animation-delay: 0.14s; }
+.rise-4 { animation-delay: 0.21s; }
+.rise-5 { animation-delay: 0.28s; }
+.rise-6 { animation-delay: 0.35s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -207,3 +214,6 @@
   .kenburns, .wire-draw, .node-pop, .page-in, .assist-in { animation: none !important; }
   .btn-primary::after, .btn-blue::after { display: none; }
 }
+
+/* Long home page: sections far below the fold are laid out only when they come near the viewport. */
+.defer-render { content-visibility: auto; contain-intrinsic-size: auto 900px; }

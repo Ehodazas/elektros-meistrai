@@ -26,7 +26,7 @@ export default function HeroCircuit() {
     >
       <g fill="none" stroke="rgba(245,184,65,0.32)" strokeWidth="1.25" strokeLinejoin="round">
         {TRACES.map((d, i) => (
-          <path key={i} d={d} pathLength={1} className="wire-draw" style={{ animationDelay: `${0.2 + i * 0.12}s`, animationDuration: "1.2s" }} />
+          <path key={i} id={`hero-trace-${i}`} d={d} pathLength={1} className="wire-draw" style={{ animationDelay: `${0.2 + i * 0.12}s`, animationDuration: "1.2s" }} />
         ))}
       </g>
       <g>

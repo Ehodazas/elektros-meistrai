@@ -60,7 +60,7 @@ export default function QuickCallback() {
 
       {status === "success" && (
         <p role="status" className="mt-5 flex gap-2 rounded-sm bg-emerald-50 p-3 text-sm text-emerald-900">
-          <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" /> Ačiū! Netrukus perskambinsime.
+          <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" /> Prašymą gavome. Perskambinsime darbo valandomis.
         </p>
       )}
       {status === "demo" && (

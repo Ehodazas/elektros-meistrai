@@ -130,16 +130,16 @@ export const services: Service[] = [
     short: "Apšvietimas",
     formValue: "Apšvietimo montavimas",
     summary:
-      "Vidaus ir lauko apšvietimas, LED sprendimai ir apšvietimo valdymas – nuo vieno šviestuvo iki viso namo ar biuro.",
+      "Vidaus ir lauko apšvietimas, LED šviestuvai ir apšvietimo valdymas – nuo vieno šviestuvo iki viso namo ar biuro.",
     intro: [
       "Apšvietimas keičia patalpos pojūtį labiau nei bet kuri kita detalė. Padedame suplanuoti bendrą, darbo ir akcentinį apšvietimą taip, kad jis būtų patogus kasdien.",
-      "Montuojame šviestuvus, LED juostas, lauko apšvietimą ir valdymo sprendimus – jutiklius, laikmačius, reguliatorius ar išmaniuosius jungiklius.",
+      "Montuojame šviestuvus, LED juostas, lauko apšvietimą, jutiklius, laikmačius, reguliatorius ir išmaniuosius jungiklius.",
     ],
     includes: [
       "Vidaus apšvietimas",
       "Lauko apšvietimas",
       "LED apšvietimas ir juostos",
-      "Apšvietimo valdymo sprendimai",
+      "Apšvietimo valdymas jutikliais ir laikmačiais",
       "Šviestuvų montavimas ir pajungimas",
     ],
     applications: [

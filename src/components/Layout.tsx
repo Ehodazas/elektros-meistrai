@@ -9,6 +9,7 @@ import PhoneLink from "./PhoneLink.tsx";
 import { company } from "../data/company.ts";
 import { usePageMeta } from "../lib/usePageMeta.ts";
 import { useReveal } from "../lib/useReveal.ts";
+import { useImageWarmup } from "../lib/useImageWarmup.ts";
 
 function useScrollOnNavigate() {
   const { pathname, hash } = useLocation();
@@ -61,6 +62,7 @@ export default function Layout() {
   usePageMeta();
   useScrollOnNavigate();
   useReveal();
+  useImageWarmup();
   useSpotlight();
   const transition = usePageTransition();
   const { pathname } = useLocation();
@@ -96,7 +98,7 @@ export default function Layout() {
               <Clock className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
               {company.hours[0].days.replace("Pirmadienis–penktadienis", "I–V")} {company.hours[0].time}
             </span>
-            <PhoneLink className="flex items-center gap-1.5 font-semibold text-white hover:text-amber" iconClassName="h-3.5 w-3.5 text-amber" />
+            <PhoneLink className="flex items-center gap-1.5 font-semibold text-white hover:text-amber xl:hidden" iconClassName="h-3.5 w-3.5 text-amber" />
           </div>
         </div>
       </div>

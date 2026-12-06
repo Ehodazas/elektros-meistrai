@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import {
   AlertTriangle, ArrowRight, Building, Building2, CalendarCheck, CarFront, Check, ClipboardList, FileText, Flame, Gauge,
-  House, MapPin, MessageSquare, Plug, PowerOff, Radar, Ruler, Sparkles, Wrench, Zap, ZapOff,
+  Clock, House, MapPin, MessageSquare, Plug, PowerOff, Radar, Ruler, Sparkles, Wrench, Zap, ZapOff,
 } from "lucide-react";
 import Photo from "../components/Photo.tsx";
 import WireEdge from "../components/WireEdge.tsx";
@@ -16,7 +16,8 @@ import Faq from "../components/Faq.tsx";
 import IssueAssistant from "../components/IssueAssistant.tsx";
 import { extraServices } from "../data/services.ts";
 import { categoryLabels, projects } from "../data/projects.ts";
-import { company } from "../data/company.ts";
+import { company, placeholders } from "../data/company.ts";
+import CallCta from "../components/CallCta.tsx";
 import { stagger } from "../lib/stagger.ts";
 
 const promises = [
@@ -28,7 +29,7 @@ const promises = [
 
 const steps = [
   { icon: MessageSquare, title: "Užklausa", text: "Aprašote darbus telefonu arba užklausos formoje. Nuotraukos padeda greičiau įvertinti situaciją." },
-  { icon: Ruler, title: "Apžiūra", text: "Atvykstame suderintu laiku, apžiūrime objektą ir aptariame jūsų poreikius bei galimus sprendimus." },
+  { icon: Ruler, title: "Apžiūra", text: "Atvykstame suderintu laiku, apžiūrime objektą ir aptariame, ką ir kaip reikia atlikti." },
   { icon: ClipboardList, title: "Sąmata ir planas", text: "Pateikiame raštišką sąmatą su darbų apimtimi, medžiagomis ir preliminariu terminu." },
   { icon: Wrench, title: "Darbai ir pridavimas", text: "Atliekame darbus, patikriname instaliaciją, paaiškiname, kas padaryta, ir perduodame schemą." },
 ];
@@ -63,27 +64,42 @@ export default function Home() {
         </div>
 
         <WireEdge fill="#ffffff" />
-        <div className="wrap grid items-center gap-10 pt-12 pb-20 md:pt-20 md:pb-28 lg:min-h-[40rem] lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pt-24 lg:pb-32">
+        <div className="wrap grid items-center gap-10 pt-7 pb-20 md:pt-20 md:pb-28 lg:min-h-[40rem] lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pt-24 lg:pb-32">
           <div>
             <p className="eyebrow rise !text-amber">Elektriko paslaugos</p>
-            <h1 className="rise rise-2 mt-4 text-[2.35rem] font-extrabold text-white sm:text-5xl xl:text-[3.6rem]">
-              Patikimi elektros sprendimai <span className="text-amber">jūsų namams ir verslui.</span>
+            <h1 className="rise rise-2 mt-3 text-[2.1rem] leading-[1.08] font-extrabold text-white sm:mt-4 sm:text-5xl xl:text-[3.6rem]">
+              Elektros darbai <span className="text-amber">namams ir verslui</span>
             </h1>
-            <p className="rise rise-3 mt-6 max-w-xl text-lg text-white/80">
-              Atliekame elektros instaliacijos, gedimų diagnostikos, elektros skydų ir apšvietimo montavimo darbus.
+            <p className="rise rise-3 mt-4 max-w-xl text-[1.05rem] text-white/80 sm:mt-6 sm:text-lg">
+              Instaliacija, gedimų diagnostika, elektros skydai ir apšvietimas. Kainą suderiname raštu prieš pradėdami darbus.
             </p>
-            <div className="rise rise-4 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/kontaktai#uzklausa" className="btn btn-primary">
-                Gauti pasiūlymą <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <dl className="rise rise-4 mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-medium text-white">
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Aptarnaujama teritorija</dt>
+                <MapPin className="h-4 w-4 text-amber" aria-hidden="true" />
+                <dd>
+                  {company.serviceArea || placeholders.serviceArea}
+                  {company.demoMode && <span className="ml-1.5 rounded-sm bg-white/10 px-1 py-px text-[0.62rem] tracking-wider text-white/60">DEMO</span>}
+                </dd>
+              </div>
+              <div className="flex items-center gap-2">
+                <dt className="sr-only">Darbo laikas</dt>
+                <Clock className="h-4 w-4 text-amber" aria-hidden="true" />
+                <dd>I–V {company.hours[0].time}</dd>
+              </div>
+            </dl>
+            <div className="rise rise-5 mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+              <CallCta />
+              <Link to="/kainos" className="btn btn-outline-light">
+                Paslaugos ir kainos <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link to="/paslaugos" className="btn btn-outline-light">Mūsų paslaugos</Link>
             </div>
-            <a href="#problema" className="rise rise-4 mt-5 inline-flex items-center gap-2 text-[0.95rem] text-white/80 underline-offset-4 hover:text-white hover:underline">
+            <a href="#problema" className="rise rise-6 mt-5 inline-flex min-h-11 items-center gap-2 text-[0.95rem] text-white/80 underline-offset-4 hover:text-white hover:underline">
               <span className="grid h-6 w-6 place-items-center rounded-full border border-amber/60 text-amber" aria-hidden="true">?</span>
-              Kilo gedimas? Pasirinkite problemą ir gaukite saugius patarimus
+              Kilo gedimas? Pasirinkite problemą
             </a>
-            <ul className="rise rise-4 mt-10 grid gap-x-6 gap-y-3 text-[0.95rem] text-white/85 sm:grid-cols-2">
-              {["Raštiška sąmata prieš darbus", "Butai, namai ir verslas", "Darbai pagal galiojančius reikalavimus", "Švari darbo vieta po darbų"].map((t) => (
+            <ul className="rise rise-6 mt-7 flex flex-col gap-x-6 gap-y-3 text-[0.95rem] text-white/85 sm:flex-row sm:flex-wrap lg:mt-9">
+              {["Raštiška sąmata prieš darbus", "Darbai pagal galiojančius reikalavimus", "Tvarkinga darbo vieta po darbų"].map((t) => (
                 <li key={t} className="flex items-center gap-2.5">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber text-navy" aria-hidden="true">
                     <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -93,7 +109,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="rise rise-3 lg:justify-self-end lg:w-full lg:max-w-[26rem]">
+          <div className="rise rise-4 lg:justify-self-end lg:w-full lg:max-w-[26rem]">
             <QuickCallback />
           </div>
         </div>
@@ -193,11 +209,11 @@ export default function Home() {
       </section>
 
       {/* RESIDENTIAL / COMMERCIAL */}
-      <section className="py-16 md:py-24">
+      <section className="defer-render py-16 md:py-24">
         <div className="wrap">
           <div className="max-w-2xl" data-reveal>
             <p className="eyebrow">03 / Objektai</p>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Sprendimai būstui ir verslui</h2>
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Butams, namams ir verslui</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {[
@@ -244,7 +260,7 @@ export default function Home() {
       </section>
 
       {/* PROJECTS */}
-      <section className="bg-navy py-16 text-white md:py-24">
+      <section className="defer-render bg-navy py-16 text-white md:py-24">
         <div className="wrap">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
             <div>
@@ -265,7 +281,7 @@ export default function Home() {
             {featured.map((p, i) => (
               <li key={p.id} data-reveal style={stagger(i)}>
                 <Link to={`/atlikti-darbai?projektas=${p.id}`} className="img-zoom group block">
-                  <div className="aspect-[4/5] overflow-hidden rounded-md bg-navy-2">
+                  <div data-reveal="mask" className="aspect-[4/5] overflow-hidden rounded-md bg-navy-2">
                     <Photo name={p.images[0].key} alt={p.images[0].alt} sizes="(min-width: 768px) 33vw, 100vw" />
                   </div>
                   <p className="mt-4 font-mono text-[0.7rem] uppercase tracking-wider text-amber">{categoryLabels[p.category]} · {p.objectType}</p>
@@ -279,7 +295,7 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="py-16 md:py-24">
+      <section className="defer-render py-16 md:py-24">
         <div className="wrap">
           <div className="tech-rule mb-10" data-reveal aria-hidden="true" />
           <div className="max-w-2xl" data-reveal>
@@ -292,22 +308,6 @@ export default function Home() {
 
       <Testimonials />
       <Faq />
-
-      {/* SERVICE AREA – only when configured */}
-      {company.serviceAreas.length > 0 && (
-        <section aria-labelledby="area-h" className="border-t border-line bg-white py-14">
-          <div className="wrap">
-            <h2 id="area-h" className="flex items-center gap-2 text-2xl font-extrabold" data-reveal>
-              <MapPin className="h-6 w-6 text-blue" aria-hidden="true" /> Kur dirbame
-            </h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {company.serviceAreas.map((a, i) => (
-                <li key={a} data-reveal style={stagger(i % 6)} className="rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold text-navy">{a}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <CtaBand />
     </>

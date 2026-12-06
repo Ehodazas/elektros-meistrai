@@ -76,6 +76,14 @@ export const pages: PageSeo[] = [
     priority: 0.8,
   },
   {
+    path: "/kainos",
+    title: `Elektriko darbų kainos | ${BRAND}`,
+    description:
+      "Orientacinės elektros instaliacijos, gedimų šalinimo, elektros skydų ir apšvietimo montavimo kainos bei tai, kas lemia galutinę kainą.",
+    ogImage: "breakerPanel",
+    priority: 0.8,
+  },
+  {
     path: "/atlikti-darbai",
     title: `Atlikti darbai – pavyzdiniai projektai | ${BRAND}`,
     description:

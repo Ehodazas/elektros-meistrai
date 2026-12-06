@@ -6,3 +6,5 @@ dist
 .claude/
 .cache/
 dist-ssr/
+test-results/
+playwright-report/

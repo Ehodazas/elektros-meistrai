@@ -12,7 +12,7 @@ export default function Services() {
       <PageHeader
         eyebrow="Paslaugos"
         title="Elektros darbai namams ir verslui"
-        lead="Nuo vieno lizdo iki visos instaliacijos. Kainą visada nurodome sąmatoje po apžiūros – be fiksuotų kainoraščių, kurie neatspindi realios darbų apimties."
+        lead="Nuo vieno lizdo iki visos instaliacijos. Orientacines kainas rasite kainų puslapyje, tikslią sumą nurodome sąmatoje po apžiūros."
         crumbs={[{ to: "/", label: "Pagrindinis" }, { label: "Paslaugos" }]}
       >
         <nav aria-label="Paslaugų sąrašas" className="mt-10">

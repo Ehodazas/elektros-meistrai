@@ -59,14 +59,14 @@ export default function ProcessTimeline({ steps }: { steps: Step[] }) {
           <li key={s.title} className="relative flex gap-5 lg:block lg:px-4 lg:text-center">
             <span
               className={`relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 transition-[background-color,border-color,color,box-shadow] duration-500 lg:mx-auto ${
-                on ? "border-amber bg-navy text-amber" : "border-line bg-white text-slate-400"
+                on ? "border-amber bg-navy text-amber" : "border-line bg-white text-slate-500"
               }`}
               aria-hidden="true"
             >
               <s.icon className="h-5 w-5" />
             </span>
             <div className="lg:mt-6">
-              <p className={`font-display text-sm font-bold transition-colors duration-500 ${on ? "text-amber-dark" : "text-slate-400"}`}>
+              <p className={`font-display text-sm font-bold transition-colors duration-500 ${on ? "text-amber-dark" : "text-slate-500"}`}>
                 {String(i + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-1 text-lg font-bold">{s.title}</h3>

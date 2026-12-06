@@ -1,0 +1,13 @@
+{
+  "mode": "demo",
+  "tests": "tests/site.spec.ts",
+  "tags": {
+    "@layout": "All pages: one H1, demo notice, no horizontal overflow, no unrevealed sections after fast scroll, images load, header without overlaps, no console errors",
+    "@cta": "Call CTA + area + hours above the fold; sticky phone bar on phones",
+    "@nav": "Internal links resolve, tel: links valid, mobile menu",
+    "@form": "Inquiry form validation and honest demo mode",
+    "@assistant": "Issue assistant pre-fills the inquiry form",
+    "@prices": "Price rows pre-select the service in the form",
+    "@motion": "Reduced motion and hero entrance timing"
+  }
+}

@@ -80,7 +80,17 @@ function jsonLd(): string {
   return [data, faqData].map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join("\n    ");
 }
 
-const template = readFileSync(join(DIST, "index.html"), "utf8");
+// Inline the (single, ~14 KB gzipped) stylesheet so the first paint needs no extra request.
+const base = env.BASE_PATH || "/";
+const template = readFileSync(join(DIST, "index.html"), "utf8").replace(
+  /<link rel="stylesheet"[^>]*href="([^"]+.css)"[^>]*>/,
+  (_tag, href: string) => `<style>${readFileSync(join(DIST, href.slice(base.length)), "utf8")}</style>`,
+).replace(
+  // The content is already in the HTML, so let the browser paint it before it runs the app bundle.
+  /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
+  (_tag, src: string) =>
+    `<script>(function(){function go(){if(go.d)return;go.d=1;var s=document.createElement("script");s.type="module";s.src="${src}";document.head.appendChild(s)}requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,300)})()</script>`,
+);
 const SEO_BLOCK = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 if (!SEO_BLOCK.test(template)) throw new Error("SEO markers not found in dist/index.html");
 

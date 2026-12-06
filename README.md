@@ -40,6 +40,7 @@ Bet kuriame žingsnyje galima praleisti asistentą ir rašyti ar skambinti tiesi
 | `/` | Pagrindinis: hero, įžanga, paslaugos, būstas / verslas, projektai, darbo eiga, „kodėl profesionalas“, CTA |
 | `/paslaugos` | Visų paslaugų apžvalga |
 | `/paslaugos/<paslauga>` | 5 atskiri paslaugų puslapiai (bendras šablonas) |
+| `/kainos` | Orientacinės kainos (DEMO) ir kas jas lemia – `src/data/prices.ts` |
 | `/atlikti-darbai` | 8 pavyzdiniai projektai, filtrai, projekto peržiūros langas |
 | `/apie-mus` | Įmonės požiūris ir darbo principai |
 | `/kontaktai` | Kontaktai, darbo laikas, užklausos forma |
@@ -55,6 +56,8 @@ npm run dev          # kūrimo serveris: http://localhost:5173
 npm run build        # production versija į dist/
 npm run preview      # dist/ peržiūra
 npm run typecheck    # tik TypeScript patikra
+npm run test:e2e     # Playwright testai (prieš tai – npm run build); trumpa santrauka: node scripts/test-summary.mjs
+npm run fonts        # perkuria sumažintus šriftus src/fonts/
 ```
 
 ## 2. Įmonės informacijos keitimas

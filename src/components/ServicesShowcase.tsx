@@ -32,7 +32,7 @@ export default function ServicesShowcase() {
                 </div>
                 <span
                   className={`hidden w-14 shrink-0 font-display text-4xl font-extrabold tabular-nums transition-colors duration-300 lg:block ${
-                    on ? "text-amber" : "text-line group-hover:text-slate-300"
+                    on ? "text-amber" : "text-slate-500 group-hover:text-navy"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -41,7 +41,7 @@ export default function ServicesShowcase() {
                   <span className="font-display text-xs font-bold text-blue lg:hidden">{String(i + 1).padStart(2, "0")}</span>
                   <h3
                     className={`mt-1 text-lg font-bold transition-colors duration-300 lg:mt-0 lg:text-[1.65rem] lg:font-extrabold ${
-                      on ? "lg:text-navy" : "lg:text-slate-400"
+                      on ? "lg:text-navy" : "lg:text-slate-500"
                     }`}
                   >
                     {s.title}
