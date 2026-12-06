@@ -57,23 +57,23 @@
   .hero-title { @apply font-extrabold; font-size: clamp(2.2rem, 9.8vw, 3.75rem); line-height: 0.95; }
   @media (min-width: 1024px) { .hero-title { font-size: min(5.7vw, 4.5rem); } }
 
-  /* --- Distribution board: one enclosure, one row of breakers on a rail, one information strip --- */
-  .board { @apply overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_var(--color-rail)]; }
-  .board-window { @apply relative bg-[#dde3e9] p-1.5 sm:px-8 sm:py-2.5; }
+  /* --- Distribution board: three breakers on a rail and the field of the switched-on one --- */
+  .board { @apply overflow-hidden rounded-md bg-white lg:grid lg:grid-cols-[auto_1fr]; }
+  .board-window { @apply relative flex items-center justify-center bg-[#d5dce3] px-3 py-3 sm:px-6 lg:px-5; }
   .din-rail { height: 2.5rem; background: radial-gradient(ellipse 14px 4px at 24px 50%, #8d99a6 98%, transparent) 0 0 / 48px 100%, linear-gradient(#d5dce3, var(--color-rail) 18%, #c7d0d9 50%, var(--color-rail) 82%, #97a3b0); }
-  /* 1px gaps show the dark seams between modules, like breakers pushed together on a rail. */
-  .breakers { @apply relative grid grid-cols-3 gap-px bg-[#aab5c1] shadow-[0_0_0_1px_#aab5c1] sm:grid-cols-6; }
-  .breaker { @apply relative flex cursor-pointer flex-col items-center bg-[#f6f7f8] pt-2 transition-colors hover:bg-white focus-visible:z-10 sm:pt-2.5; }
-  .lever-slot { @apply relative block h-8 w-14 rounded-sm bg-[#3a4757] sm:h-10 sm:w-16; }
-  .lever { @apply absolute inset-x-1 bottom-1 h-3 rounded-[3px] bg-[#8996a5] transition-[transform,background-color] duration-200 ease-[cubic-bezier(0.3,1.4,0.6,1)] sm:h-4; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
-  .breaker[aria-selected="true"] .lever { @apply bg-amber; transform: translateY(-100%); }
-  .breaker-label { @apply mt-2 block w-full border-b-4 border-transparent px-0.5 pb-1 font-display leading-none font-bold text-navy transition-colors sm:mt-2.5 sm:pb-1.5; font-size: clamp(1.1rem, 1.9vw, 1.35rem); }
-  .breaker[aria-selected="true"] { @apply bg-white; }
-  .breaker[aria-selected="true"] .breaker-label { @apply border-amber; }
+  /* 1px gaps are the seams between modules pushed together on the rail. */
+  .breakers { @apply relative grid w-full grid-cols-3 gap-px bg-[#aab5c1] lg:w-[25.5rem] xl:w-[28.5rem]; }
+  .breaker { @apply relative flex cursor-pointer flex-col items-center bg-[#f6f7f8] pt-3 transition-colors hover:bg-white focus-visible:z-10 lg:pt-5; }
+  .lever-slot { @apply relative block h-14 w-10 rounded-sm bg-[#3a4757] lg:h-[4.5rem] lg:w-12; }
+  /* Off: tilted down, shaded lower edge. On: snaps up and the shade moves to the upper edge. */
+  .lever { @apply absolute inset-x-1 bottom-1 h-6 rounded-[3px] bg-[#8996a5] lg:h-8; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2); transition: transform 0.16s cubic-bezier(0.5, 0, 0.2, 1.25), background-color 0.1s 0.06s, box-shadow 0.16s; }
+  .breaker[aria-selected="true"] .lever { @apply bg-amber; transform: translateY(-100%); box-shadow: inset 0 5px 0 rgba(0, 0, 0, 0.12); }
+  .breaker-label { @apply mt-2.5 block w-full pb-3 font-display text-xl leading-none font-bold text-muted transition-colors lg:mt-4 lg:pb-5 lg:text-2xl lg:leading-none; }
+  .breaker[aria-selected="true"], .breaker[aria-selected="true"] .breaker-label { @apply bg-white text-navy; }
 
-  /* Information strip of the switched-on service */
-  .circuit { @apply invisible col-start-1 row-start-1 flex flex-col gap-2 p-4 opacity-0 sm:p-6 lg:grid lg:grid-cols-[11rem_1fr_13rem_auto] lg:items-center lg:gap-6 xl:grid-cols-[14rem_1fr_15rem_auto] xl:gap-8 lg:px-8 lg:py-5; }
-  .circuit[data-on="true"] { @apply visible opacity-100; transition: opacity 0.2s ease-out; }
+  /* Field of the switched-on service */
+  .circuit { @apply invisible col-start-1 row-start-1 flex flex-col gap-3 p-4 opacity-0 sm:grid sm:grid-cols-[1fr_15rem] sm:content-center sm:gap-x-8 sm:p-6 lg:py-4 lg:grid-cols-[1fr_13rem] lg:gap-x-6 xl:grid-cols-[1fr_14rem] xl:gap-x-8 xl:px-8; }
+  .circuit[data-on="true"] { @apply visible opacity-100; transition: opacity 0.18s ease-out; }
 
   /* The same lever lying on its side: marks the chosen problem in the assistant. */
   .lever-slot-x { @apply relative block h-6 w-11 shrink-0 rounded-sm bg-[#3a4757]; }

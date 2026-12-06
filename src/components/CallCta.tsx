@@ -1,24 +1,14 @@
 import { Link } from "react-router";
-import { Phone } from "lucide-react";
-import { company, hasPhone } from "../data/company.ts";
 
 /**
- * Primary call-to-action „Kviesti elektriką“. With a configured phone number it dials (tel:);
- * in the demo (no number) it opens the inquiry form instead – never a dead or fake call.
+ * The site's one primary call to action: always the same words, always the inquiry form.
+ * Calling is a separate link that shows the number (PhoneLink).
  */
-export default function CallCta({ className = "btn btn-primary", label = "Kviesti elektriką" }: { className?: string; label?: string }) {
-  if (hasPhone) {
-    return (
-      <a href={`tel:${company.phone}`} className={className}>
-        <Phone className="h-4 w-4" aria-hidden="true" />
-        {label}
-      </a>
-    );
-  }
-  return (
-    <Link to="/kontaktai#uzklausa" className={className}>
-      <Phone className="h-4 w-4" aria-hidden="true" />
-      {label}
-    </Link>
-  );
+export default function CallCta({ className = "btn btn-primary", service }: {
+  className?: string;
+  /** Form value of the service to pre-select, e.g. "Apšvietimo montavimas". */
+  service?: string;
+}) {
+  const query = service ? `?paslauga=${encodeURIComponent(service)}` : "";
+  return <Link to={`/kontaktai${query}#uzklausa`} className={className}>Kviesti elektriką</Link>;
 }

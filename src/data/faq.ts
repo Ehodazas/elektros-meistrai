@@ -1,3 +1,5 @@
+import { emergency, safetyRule } from "./safety.ts";
+
 /** DUK – rodomi pagrindiniame puslapyje ir įtraukiami į FAQ struktūrinius duomenis. */
 export const faq: { q: string; a: string }[] = [
   {
@@ -6,7 +8,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Ar galite atvykti tą pačią dieną?",
-    a: "Jei grafikas leidžia – taip. Skubiais atvejais (dingo elektra, kaista laidai, kibirkščiuoja lizdas) pirmiausia išjunkite atitinkamą automatinį jungiklį ir paskambinkite – pasakysime artimiausią galimą laiką.",
+    a: `Jei grafikas leidžia – taip. Paskambinkite ir pasakysime artimiausią galimą laiką. Kol laukiate: ${safetyRule} ${emergency} 112.`,
   },
   {
     q: "Ar galiu pats nusipirkti medžiagas?",

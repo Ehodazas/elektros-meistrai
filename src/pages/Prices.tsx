@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight, Check, Clock, Info, MapPin } from "lucide-react";
 import PageHeader from "../components/PageHeader.tsx";
+import CallCta from "../components/CallCta.tsx";
 import CtaBand from "../components/CtaBand.tsx";
 import { priceFactors, priceGroups } from "../data/prices.ts";
 import { company, placeholders } from "../data/company.ts";
@@ -106,7 +107,7 @@ export default function Prices() {
                   <dd>{company.hours[0].days}: {company.hours[0].time}</dd>
                 </div>
               </dl>
-              <Link to="/kontaktai#uzklausa" className="btn btn-primary mt-6 w-full">Gauti sąmatą</Link>
+              <CallCta className="btn btn-primary mt-6 w-full" />
             </div>
           </aside>
         </div>

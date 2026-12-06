@@ -1,7 +1,6 @@
-import { Link } from "react-router";
 import { Clock, Phone } from "lucide-react";
 import PhoneLink from "./PhoneLink.tsx";
-import { company, hasPhone } from "../data/company.ts";
+import { company } from "../data/company.ts";
 
 /** Phone contact section used on service pages. */
 export default function PhoneCallout() {
@@ -21,12 +20,7 @@ export default function PhoneCallout() {
             </span>
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <PhoneLink className="btn btn-blue" />
-          {!hasPhone && (
-            <Link to="/kontaktai#uzklausa" className="btn btn-outline text-navy">Rašyti užklausą</Link>
-          )}
-        </div>
+        <PhoneLink className="btn btn-outline text-navy" />
       </div>
     </section>
   );

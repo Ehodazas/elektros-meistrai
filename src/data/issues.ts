@@ -6,6 +6,8 @@
  * ir padeda tiksliau aprašyti užklausą elektrikui.
  */
 
+import { disconnect } from "./safety.ts";
+
 export type IssueLevel = "danger" | "caution" | "routine";
 
 export type Issue = {
@@ -28,7 +30,7 @@ export const issues: Issue[] = [
     service: "Gedimų šalinimas",
     advice: [
       "Nejunkite automato vis iš naujo ir nelaikykite jo jėga – apsauga suveikia dėl priežasties.",
-      "Jei žinote, kuris prietaisas buvo įjungtas prieš pat išsijungimą, ištraukite jo kištuką iš lizdo.",
+      "Jei žinote, kuris prietaisas buvo įjungtas prieš pat išsijungimą, jo nebenaudokite. Kištuką traukite tik tada, kai lizdas nekaista ir nepažeistas.",
       "Priežastį (perkrovą, izoliacijos pažeidimą ar drėgmę) elektrikas nustatys matavimais.",
     ],
     hint: "Kada išsijungia (įjungus konkretų prietaisą, lyjant, atsitiktinai), kuri patalpų dalis lieka be elektros.",
@@ -51,7 +53,7 @@ export const issues: Issue[] = [
     service: "Gedimų šalinimas",
     advice: [
       "Nebenaudokite šio lizdo ir jo nelieskite.",
-      "Jei tai saugu ir jungiklis lengvai pasiekiamas, atjunkite elektrą atitinkamu automatiniu ar pagrindiniu jungikliu.",
+      disconnect,
       "Nebandykite lizdo ardyti ar taisyti patys.",
     ],
     hint: "Kuriame kambaryje lizdas, kas buvo įjungta, ar matėte pajuodavimą ar lydymosi žymes.",
@@ -63,8 +65,8 @@ export const issues: Issue[] = [
     service: "Gedimų šalinimas",
     advice: [
       "Nebandykite ieškoti šaltinio ardydami lizdus, jungiklius ar šviestuvus.",
-      "Jei tai saugu ir jungiklis lengvai pasiekiamas, atjunkite elektrą pagrindiniu jungikliu.",
-      "Jei kvapas stiprėja, nesate tikri, ar saugu likti patalpoje, – išeikite.",
+      disconnect,
+      "Jei kvapas stiprėja arba nesate tikri, ar saugu likti, išeikite ir skambinkite 112.",
     ],
     hint: "Kur kvapas stipriausias ir kada jį pajutote.",
   },

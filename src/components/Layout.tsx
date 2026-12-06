@@ -81,7 +81,8 @@ export default function Layout() {
             </p>
           )}
           <div className="hidden shrink-0 items-center gap-5 md:flex">
-            <span className="flex items-center gap-1.5">
+            {/* On the home page the hours stand in the hero */}
+            <span className={`items-center gap-1.5 ${pathname === "/" ? "hidden" : "flex"}`}>
               <Clock className="h-3.5 w-3.5 text-amber" aria-hidden="true" />
               {company.hours[0].days.replace("Pirmadienis–penktadienis", "I–V")} {company.hours[0].time}
             </span>

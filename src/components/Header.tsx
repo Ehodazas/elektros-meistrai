@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Logo from "./Logo.tsx";
 import PhoneLink from "./PhoneLink.tsx";
 import CallCta from "./CallCta.tsx";
+import { usePastHero } from "../lib/usePastHero.ts";
 
 export const navItems = [
   { to: "/", label: "Pagrindinis", end: true },
@@ -19,6 +20,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
   const { pathname } = useLocation();
+  const pastHero = usePastHero();
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -101,8 +103,7 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-3 lg:ml-6">
           <PhoneLink className="hidden items-center gap-2 text-[1rem] font-bold text-navy hover:text-blue xl:inline-flex" />
-          {/* On the home page the hero holds the one primary button */}
-          <CallCta className={`btn hidden sm:inline-flex ${pathname === "/" ? "btn-outline text-navy" : "btn-primary"}`} />
+          <CallCta className={`btn btn-primary hidden transition-opacity sm:inline-flex ${pastHero ? "" : "invisible opacity-0"} ${pathname === "/" ? "xl:-order-1" : ""}`} />
           <button
             ref={toggleRef}
             type="button"

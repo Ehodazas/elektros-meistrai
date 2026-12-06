@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import PageHeader from "../components/PageHeader.tsx";
 import PhoneLink from "../components/PhoneLink.tsx";
+import SafetyNote from "../components/SafetyNote.tsx";
 import InquiryForm from "../components/InquiryForm.tsx";
 import { company, hasEmail, hasPhone, placeholders } from "../data/company.ts";
 
@@ -90,6 +91,7 @@ export default function Contact() {
             <h2 className="text-3xl font-extrabold sm:text-3xl">Užklausos forma</h2>
             <p className="mt-2 mb-7 text-muted">Užpildykite formą ir susisieksime dėl darbų bei apžiūros laiko.</p>
             <InquiryForm />
+            <SafetyNote className="mt-10" />
           </div>
         </div>
       </section>

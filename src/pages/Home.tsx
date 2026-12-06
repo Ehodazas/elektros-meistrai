@@ -10,6 +10,7 @@ import QuickCallback from "../components/QuickCallback.tsx";
 import StatsBand from "../components/StatsBand.tsx";
 import Testimonials from "../components/Testimonials.tsx";
 import { company, placeholders } from "../data/company.ts";
+import { emergency, safetyRule } from "../data/safety.ts";
 import { projects } from "../data/projects.ts";
 
 const steps = [
@@ -36,7 +37,7 @@ export default function Home() {
           </h1>
           <div className="rise rise-2 mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mt-4">
             <div>
-              <p className="text-ink sm:text-lg">Įjunkite, ko reikia, ir pamatysite kainą.</p>
+              <p className="text-ink sm:text-lg">Prieš darbus suderiname kainą raštu.</p>
               <dl className="mt-1 flex flex-wrap gap-x-3 text-[0.875rem] font-semibold text-navy min-[380px]:text-[0.95rem] sm:gap-x-6 sm:text-base">
                 <div>
                   <dt className="sr-only">Aptarnaujama teritorija</dt>
@@ -55,6 +56,7 @@ export default function Home() {
           </div>
           <div className="rise rise-3 mt-6 lg:mt-9">
             <BreakerBoard />
+            <Link to="/paslaugos" className={`mt-3 ${linkCls}`}>Apšvietimas, renovacija ir kiti darbai</Link>
           </div>
         </div>
       </section>
@@ -68,14 +70,13 @@ export default function Home() {
           <div className="flex flex-col">
             <h2 id="urgent-h" className="text-5xl font-extrabold sm:text-6xl">Kibirkščiuoja, kaista ar dingo elektra?</h2>
             <p className="mt-5 text-lg text-ink">
-              Nelieskite laidų, neardykite lizdų ir nelaikykite išmušusio automato jėga. Jei tai saugu ir jungiklis lengvai
-              pasiekiamas, atjunkite elektrą.
+              {safetyRule} Išmušusio automato nelaikykite jėga.
             </p>
             <Link to="/paslaugos/gedimu-diagnostika" className={`mt-4 self-start ${linkCls}`}>Kaip ieškome gedimų</Link>
             {/* Desktop: stands at the foot of the column, level with the assistant's lower edge */}
             <p className="mt-5 flex items-center gap-5 border-t-2 border-navy pt-5 text-lg leading-snug font-bold text-navy lg:mt-auto lg:gap-7 lg:text-xl">
               <a href="tel:112" className="font-display text-7xl leading-[0.8] font-extrabold lg:text-9xl lg:leading-[0.8]" aria-label="Skambinti 112">112</a>
-              <span>Dūmai ar ugnis? Išeikite iš patalpos ir skambinkite.</span>
+              <span>{emergency} 112.</span>
             </p>
           </div>
           <IssueAssistant />
@@ -146,7 +147,7 @@ export default function Home() {
             <h2 className="text-5xl font-extrabold sm:text-7xl">Reikia elektriko?</h2>
             <p className="mt-4 max-w-lg text-lg text-navy">Palikite numerį ir perskambinsime, arba iš karto aprašykite darbus užklausoje.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link to="/kontaktai#uzklausa" className="btn btn-outline text-navy">Rašyti užklausą</Link>
+              <CallCta className="btn btn-outline text-navy" />
               {/* Phones already have the number in the sticky bar */}
               <PhoneLink className="btn btn-outline text-navy max-lg:hidden" />
             </div>

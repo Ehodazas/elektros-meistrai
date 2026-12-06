@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import { ArrowRight, Check, Info, X } from "lucide-react";
 import PageHeader from "../components/PageHeader.tsx";
 import Photo from "../components/Photo.tsx";
+import CallCta from "../components/CallCta.tsx";
 import CtaBand from "../components/CtaBand.tsx";
 import { categoryLabels, projects, type Project, type ProjectCategory } from "../data/projects.ts";
 import { company } from "../data/company.ts";
@@ -171,7 +172,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
               {company.demoMode && (
                 <p className="text-sm text-muted italic">Pavyzdinis projektas – iliustruoja darbų tipą, o ne realų objektą.</p>
               )}
-              <Link to="/kontaktai#uzklausa" className="btn btn-primary shrink-0">Gauti pasiūlymą panašiam darbui</Link>
+              <CallCta className="btn btn-primary shrink-0" />
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Clock, Mail, MapPin } from "lucide-react";
+import CallCta from "./CallCta.tsx";
 import Logo from "./Logo.tsx";
 import PhoneLink from "./PhoneLink.tsx";
 import { navItems } from "./Header.tsx";
@@ -16,7 +17,7 @@ export default function Footer() {
           <p className="mt-5 max-w-xs text-[0.95rem]">
             Elektros instaliacija, gedimų diagnostika, elektros skydai ir apšvietimas namams ir verslui.
           </p>
-          <Link to="/kontaktai#uzklausa" className="btn btn-primary mt-6">Kviesti elektriką</Link>
+          <CallCta className="btn btn-primary mt-6" />
         </div>
 
         <nav aria-label="Svetainės puslapiai">

@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import CallCta from "./CallCta.tsx";
 import PhoneLink from "./PhoneLink.tsx";
 import Photo from "./Photo.tsx";
 import type { PhotoKey } from "../data/photos.ts";
@@ -8,14 +8,14 @@ export default function CtaBand({
   text = "Užpildykite trumpą užklausą arba paskambinkite. Suderinsime apžiūros laiką ir po jos pateiksime aiškią sąmatą.",
   photo = "switchboardHand",
   photoAlt = "Elektriko ranka prie atidaryto elektros skydo su spalvotais laidais",
-  query = "",
+  service,
 }: {
   title?: string;
   text?: string;
   photo?: PhotoKey;
   photoAlt?: string;
-  /** Query string for the contact form, e.g. "?paslauga=Apšvietimo%20montavimas". */
-  query?: string;
+  /** Service to pre-select in the inquiry form. */
+  service?: string;
 }) {
   return (
     <section className="defer-render py-12 md:py-24">
@@ -25,9 +25,7 @@ export default function CtaBand({
             <h2 className="text-4xl font-extrabold text-white sm:text-5xl">{title}</h2>
             <p className="mt-4 max-w-lg text-white">{text}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to={`/kontaktai${query}#uzklausa`} className="btn btn-primary">
-                Kviesti elektriką
-              </Link>
+              <CallCta service={service} />
               <PhoneLink className="btn btn-outline-light" />
             </div>
           </div>

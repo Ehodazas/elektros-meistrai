@@ -41,7 +41,7 @@ export default function FloatingCall() {
           <Phone className="h-6 w-6" aria-hidden="true" />
         </a>
       ) : (
-        <Link to="/kontaktai#uzklausa" className={`${base} bg-amber text-navy`} aria-label="Kviesti elektriką" tabIndex={show ? 0 : -1}>
+        <Link to="/kontaktai" className={`${base} bg-amber text-navy`} aria-label="Telefonas (demo, atidaromi kontaktai)" tabIndex={show ? 0 : -1}>
           <Phone className="h-6 w-6" aria-hidden="true" />
         </Link>
       )}

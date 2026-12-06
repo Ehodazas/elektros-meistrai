@@ -9,6 +9,7 @@
     "@assistant": "Issue assistant pre-fills the inquiry form",
     "@board": "Breaker board: mouse and keyboard switching, labels fit, information strip keeps its height, link to the service page",
     "@prices": "Price rows pre-select the service in the form",
+    "@safety": "Same safety advice and 112 link on home, fault service page and contact page",
     "@motion": "Reduced motion and hero entrance timing"
   }
 }

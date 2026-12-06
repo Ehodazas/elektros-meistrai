@@ -3,8 +3,11 @@ import { ArrowRight, Check } from "lucide-react";
 import PageHeader from "../components/PageHeader.tsx";
 import Photo from "../components/Photo.tsx";
 import PhoneCallout from "../components/PhoneCallout.tsx";
+import CallCta from "../components/CallCta.tsx";
 import CtaBand from "../components/CtaBand.tsx";
-import { services } from "../data/services.ts";
+import { extraServices, services } from "../data/services.ts";
+
+const chip = "inline-flex min-h-11 items-center rounded-sm bg-white px-4 font-semibold text-navy shadow-[inset_0_0_0_1px_var(--color-rail)] hover:bg-navy hover:text-white";
 
 export default function Services() {
   return (
@@ -18,11 +21,14 @@ export default function Services() {
           <ul className="flex flex-wrap gap-2">
             {services.map((s) => (
               <li key={s.slug}>
-                <a href={`#${s.slug}`} className="inline-flex min-h-11 items-center rounded-sm bg-white px-4 font-semibold text-navy shadow-[inset_0_0_0_1px_var(--color-rail)] hover:bg-navy hover:text-white">
+                <a href={`#${s.slug}`} className={chip}>
                   {s.short}
                 </a>
               </li>
             ))}
+            <li>
+              <a href="#kiti-darbai" className={chip}>Kiti darbai</a>
+            </li>
           </ul>
         </nav>
       </PageHeader>
@@ -68,9 +74,7 @@ export default function Services() {
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link to={`/kontaktai?paslauga=${encodeURIComponent(s.formValue)}#uzklausa`} className="btn btn-primary">
-                    Gauti pasiūlymą
-                  </Link>
+                  <CallCta service={s.formValue} />
                   <Link to={`/paslaugos/${s.slug}`} className="btn btn-outline text-navy">
                     Plačiau apie paslaugą <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -79,6 +83,18 @@ export default function Services() {
             </div>
           </section>
         ))}
+
+        <section id="kiti-darbai" aria-labelledby="kiti-darbai-h" className="wrap py-10 md:py-16">
+          <h2 id="kiti-darbai-h" className="text-4xl font-extrabold sm:text-5xl">Kiti elektros darbai</h2>
+          <dl className="mt-7 grid gap-x-16 gap-y-6 sm:grid-cols-2">
+            {extraServices.map((x) => (
+              <div key={x.title}>
+                <dt className="font-display text-2xl leading-tight font-bold text-navy">{x.title}</dt>
+                <dd className="mt-1 text-muted">{x.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
       <PhoneCallout />

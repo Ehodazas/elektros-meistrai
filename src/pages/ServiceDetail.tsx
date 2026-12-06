@@ -3,6 +3,8 @@ import { ArrowRight, Check } from "lucide-react";
 import PageHeader from "../components/PageHeader.tsx";
 import Photo from "../components/Photo.tsx";
 import PhoneCallout from "../components/PhoneCallout.tsx";
+import CallCta from "../components/CallCta.tsx";
+import SafetyNote from "../components/SafetyNote.tsx";
 import CtaBand from "../components/CtaBand.tsx";
 import NotFound from "./NotFound.tsx";
 import { serviceBySlug, services } from "../data/services.ts";
@@ -14,7 +16,6 @@ export default function ServiceDetail() {
   if (!s) return <NotFound />;
 
   const others = services.filter((x) => x.slug !== s.slug);
-  const quoteLink = `/kontaktai?paslauga=${encodeURIComponent(s.formValue)}#uzklausa`;
 
   return (
     <>
@@ -24,9 +25,7 @@ export default function ServiceDetail() {
         crumbs={[{ to: "/", label: "Pagrindinis" }, { to: "/paslaugos", label: "Paslaugos" }, { label: s.short }]}
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Link to={quoteLink} className="btn btn-primary">
-            Gauti pasiūlymą <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <CallCta service={s.formValue} />
         </div>
       </PageHeader>
 
@@ -38,6 +37,7 @@ export default function ServiceDetail() {
             <div className="prose-lt mt-5 text-lg text-muted">
               {s.intro.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
             </div>
+            {s.slug === "gedimu-diagnostika" && <SafetyNote className="mt-8" />}
 
             <h3 className="mt-12 text-2xl font-bold">Ką apima darbai</h3>
             <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -111,7 +111,7 @@ export default function ServiceDetail() {
 
       <CtaBand
         title={`Reikia paslaugos „${s.short}“?`}
-        query={`?paslauga=${encodeURIComponent(s.formValue)}`}
+        service={s.formValue}
         photo={s.secondaryImage}
         photoAlt={s.secondaryAlt}
       />

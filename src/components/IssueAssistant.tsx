@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { AlertTriangle } from "lucide-react";
 import PhoneLink from "./PhoneLink.tsx";
 import { issueById, issues } from "../data/issues.ts";
+import { emergency } from "../data/safety.ts";
 import { formObjectOptions } from "../data/services.ts";
 
 type Step = 1 | 2 | 3;
@@ -99,7 +100,7 @@ export default function IssueAssistant() {
               <div role="alert" className="mt-5 flex gap-3 rounded-sm bg-red-700 p-4 text-white">
                 <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                 <p>
-                  Matote dūmus, ugnį ar kyla tiesioginis pavojus? Nedelsdami išeikite iš patalpos ir skambinkite{" "}
+                  {emergency}{" "}
                   <a href="tel:112" className="font-bold underline underline-offset-2">112</a>.
                 </p>
               </div>

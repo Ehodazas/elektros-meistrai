@@ -90,6 +90,8 @@ test("@cta first screen: one call button, area, hours, breakers and the price of
   const cta = hero.getByRole("link", { name: "Kviesti elektriką" });
   await expect(cta).toBeInViewport({ ratio: 1 });
   await expect(page.locator("div.fixed.bottom-0").first()).not.toBeInViewport();
+  // The header and the sticky bar do not repeat the hero button.
+  await expect(page.locator("body").getByRole("link", { name: "Kviesti elektriką" }).and(page.locator("header a"))).toHaveCount(0);
   await expect(hero.getByText("Vilnius ir Vilniaus rajonas")).toBeInViewport();
   await expect(hero.getByText(/8:00–18:00/)).toBeInViewport();
   const panel = page.getByRole("tabpanel");
@@ -109,7 +111,7 @@ test("@cta sticky bar appears on home after the hero", async ({ page }) => {
   await page.goto("/");
   await page.waitForFunction(() => (window as Window & { __appReady?: boolean }).__appReady);
   await page.evaluate(() => scrollTo(0, 900));
-  await expect(page.locator("div.fixed.bottom-0").getByRole("link", { name: /Užklausa/ })).toBeInViewport();
+  await expect(page.locator("div.fixed.bottom-0").getByRole("link", { name: "Kviesti elektriką" })).toBeInViewport();
 });
 
 test("@cta phone CTA reachable on phones", async ({ page }) => {
@@ -118,7 +120,7 @@ test("@cta phone CTA reachable on phones", async ({ page }) => {
   await page.mouse.wheel(0, 1500);
   const bar = page.locator("div.fixed.bottom-0");
   await expect(bar.getByRole("link", { name: /Telefonas|Skambinti/ })).toBeVisible();
-  await expect(bar.getByRole("link", { name: /Užklausa/ })).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Kviesti elektriką" })).toBeVisible();
 });
 
 test("@nav all internal links resolve", async ({ page, request }) => {
@@ -204,8 +206,8 @@ test("@assistant problem choice pre-fills the inquiry form", async ({ page }) =>
 test("@board breakers switch the information strip without moving the page", async ({ page }) => {
   await page.goto("/");
   const board = page.getByRole("tablist", { name: "Paslaugos" });
-  await expect(board.getByRole("tab")).toHaveCount(6);
-  await expect(board.getByRole("tab", { name: "Apšvietimas" })).toHaveAttribute("aria-selected", "true");
+  await expect(board.getByRole("tab")).toHaveCount(3);
+  await expect(board.getByRole("tab", { name: "Instaliacija" })).toHaveAttribute("aria-selected", "true");
   await board.getByRole("tab", { name: "Skydai" }).click();
   await expect(page.getByRole("tabpanel")).toHaveCount(1);
   await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Elektros skydų montavimas");
@@ -263,4 +265,24 @@ test("@motion hero enters in sequence within ~1 s", async ({ page }) => {
   );
   expect(Math.max(...ends)).toBeGreaterThanOrEqual(0.5);
   expect(Math.max(...ends)).toBeLessThanOrEqual(1.0);
+});
+
+test("@cta every primary button says the same and opens the inquiry form", async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 1366, "run once");
+  for (const p of PAGES) {
+    await page.goto(p);
+    const links = await page.locator('a.btn[href*="#uzklausa"]').evaluateAll((as) => as.map((a) => a.textContent!.trim()));
+    expect([...new Set(links)], p).toEqual(["Kviesti elektriką"]);
+  }
+});
+
+test("@safety the same 112 advice wherever faults are discussed", async ({ page }) => {
+  test.skip(page.viewportSize()!.width !== 390, "run once");
+  for (const p of ["/", "/paslaugos/gedimu-diagnostika/", "/kontaktai/"]) {
+    await page.goto(p);
+    const main = page.locator("main");
+    await expect(main.getByText(/Nelieskite kaistančio ar kibirkščiuojančio lizdo/).first(), p).toBeVisible();
+    await expect(main.getByText(/Matote dūmus ar ugnį\? Išeikite iš patalpų ir skambinkite/).first(), p).toBeVisible();
+    await expect(main.locator('a[href="tel:112"]').first(), p).toBeVisible();
+  }
 });
