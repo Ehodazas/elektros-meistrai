@@ -9,7 +9,7 @@ import { services } from "../data/services.ts";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="defer-render bg-navy text-white/75">
+    <footer className="bg-navy text-white/75">
       <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
           <Logo light />
