@@ -108,7 +108,7 @@ Sąrašas ir autoriai: [`src/data/photos.data.ts`](src/data/photos.data.ts).
 Kaip pakeisti nuotrauką savo:
 
 1. Įdėkite failą į `photos-src/<raktas>.jpg` (arba .png / .webp), pvz. `photos-src/heroPanel.jpg`.
-   Raktai yra `photos.data.ts` faile (heroPanel, breakerPanel, kitchenIsland ir t. t.).
+   Raktai yra `photos.data.ts` faile (heroPanel, breakerPanel, kitchenEvening ir t. t.).
 2. Paleiskite:
    ```bash
    npm run photos
