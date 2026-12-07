@@ -11,6 +11,7 @@ import {
 } from "../lib/inquiry.ts";
 import { formObjectOptions, formServiceOptions } from "../data/services.ts";
 import { issueById } from "../data/issues.ts";
+import { earlyInput } from "../lib/earlyInput.ts";
 import PhoneLink from "./PhoneLink.tsx";
 
 type Status = "idle" | "sending" | "success" | "error" | "demo";
@@ -21,6 +22,11 @@ export default function InquiryForm() {
   const [params] = useSearchParams();
   const query = params.toString();
   const [data, setData] = useState<InquiryData>(emptyInquiry);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const early = earlyInput(formRef.current);
+    setData((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, early[k] ?? v])) as InquiryData);
+  }, []);
   // Pre-fill from the URL after hydration (the prerendered HTML has no query):
   // ?paslauga=… from service pages, plus problema/objektas/miestas/aprasymas from the issue assistant.
   useEffect(() => {
@@ -43,7 +49,6 @@ export default function InquiryForm() {
   const [honeypot, setHoneypot] = useState("");
   const startedAt = useRef(Date.now());
   const statusRef = useRef<HTMLDivElement>(null);
-  const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
 
   useEffect(() => {

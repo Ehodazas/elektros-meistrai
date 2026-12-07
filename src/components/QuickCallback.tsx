@@ -1,6 +1,7 @@
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { AlertCircle, CheckCircle2, Info, Loader2, PhoneCall } from "lucide-react";
+import { earlyInput } from "../lib/earlyInput.ts";
 import { isDemoForm, sendCallback, validateCallback, type CallbackData, type CallbackErrors } from "../lib/inquiry.ts";
 
 const empty: CallbackData = { vardas: "", telefonas: "", problema: "" };
@@ -15,6 +16,11 @@ export default function QuickCallback() {
   const [expanded, setExpanded] = useState(false);
   const startedAt = useRef(Date.now());
   const uid = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const early = earlyInput(formRef.current);
+    setData((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, early[k] ?? v])) as CallbackData);
+  }, []);
 
   const set = (k: keyof CallbackData, v: string) => {
     const next = { ...data, [k]: v };
@@ -90,7 +96,7 @@ export default function QuickCallback() {
           Palikti numerį
         </button>
       )}
-      <form id={`${uid}-form`} noValidate onSubmit={onSubmit} className={`relative mt-5 gap-4 lg:grid ${expanded ? "grid" : "hidden"}`} aria-label="Prašymas perskambinti">
+      <form ref={formRef} id={`${uid}-form`} noValidate onSubmit={onSubmit} className={`relative mt-5 gap-4 lg:grid ${expanded ? "grid" : "hidden"}`} aria-label="Prašymas perskambinti">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <div>
             <label htmlFor={`${uid}-v`} className="text-sm font-semibold text-navy">Vardas</label>

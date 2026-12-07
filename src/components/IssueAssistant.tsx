@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AlertTriangle } from "lucide-react";
+import { earlyInput } from "../lib/earlyInput.ts";
 import PhoneLink from "./PhoneLink.tsx";
 import { issueById, issues } from "../data/issues.ts";
 import { emergency } from "../data/safety.ts";
@@ -29,6 +30,12 @@ export default function IssueAssistant() {
   const navigate = useNavigate();
   const uid = useId();
   const issue = issueById(issueId);
+  const firstForm = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const picked = Object.values(earlyInput(firstForm.current))[0];
+    if (typeof picked === "string") setIssueId(picked);
+  }, []);
 
   // Move focus to the step heading on step change (not on first render).
   useEffect(() => {
@@ -61,7 +68,7 @@ export default function IssueAssistant() {
 
         {/* STEP 1 – choose the problem */}
         {step === 1 && (
-          <form onSubmit={(e) => { e.preventDefault(); if (issue) setStep(2); }}>
+          <form ref={firstForm} onSubmit={(e) => { e.preventDefault(); if (issue) setStep(2); }}>
             <fieldset>
               <legend className="contents">{heading("Kokia elektros problema?")}</legend>
               <div className="mt-5 grid gap-1.5">

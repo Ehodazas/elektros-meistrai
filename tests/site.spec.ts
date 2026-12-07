@@ -291,3 +291,30 @@ test("@safety the same 112 advice wherever faults are discussed", async ({ page 
     await expect(main.locator('a[href="tel:112"]').first(), p).toBeVisible();
   }
 });
+
+test("@form what people enter before the app starts is kept", async ({ page }) => {
+  test.skip(![390, 1366].includes(page.viewportSize()!.width), "one phone, one desktop");
+  // Hold back the app script, as on a slow connection.
+  let release = () => {};
+  const gate = new Promise<void>((r) => { release = r; });
+  await page.route("**/assets/*.js", async (r) => { await gate; await r.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  const box = page.locator("#problema");
+  await box.getByText("Jaučiamas degėsių kvapas").click();
+  release();
+  await box.getByRole("button", { name: "Toliau" }).click();
+  await expect(box.getByRole("alert")).toContainText("112");
+
+  const gate2 = new Promise<void>((r) => { release = r; });
+  await page.unroute("**/assets/*.js");
+  await page.route("**/assets/*.js", async (r) => { await gate2; await r.continue(); });
+  await page.goto("/kontaktai/", { waitUntil: "commit" });
+  const form = page.getByRole("form", { name: "Užklausos forma" });
+  await form.locator('[name="vardas"]').fill("Jonas");
+  release();
+  await page.waitForFunction(() => (window as Window & { __appReady?: boolean }).__appReady);
+  await form.getByRole("button", { name: /Patikrinti užklausą|Siųsti užklausą/ }).click();
+  await expect(form.getByText("Įrašykite telefono numerį.")).toBeVisible();
+  await expect(form.getByText("Įrašykite savo vardą.")).toHaveCount(0);
+  await expect(form.locator('[name="vardas"]')).toHaveValue("Jonas");
+});
